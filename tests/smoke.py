@@ -6,6 +6,20 @@ from pathlib import Path
 src = Path(__file__).resolve().parents[1]
 
 
+def check_bar(cfg):
+    bar = cfg["bar"]["default"]
+    assert bar["position"] == "top" and bar["auto_hide"] is False
+    assert bar["end"][:2] == ["cpu", "ram"]
+    for key, stat in [("cpu", "cpu_usage"), ("ram", "ram_used")]:
+        widget = cfg["widget"][key]
+        assert widget["type"] == "sysmon" and widget["stat"] == stat
+        assert widget["custom_label"] == key.upper()
+        assert widget["show_value"] and widget["label_show_units"]
+        assert not widget.get("peek", False)
+    monitor = cfg["system"]["monitor"]
+    assert monitor["cpu_poll_seconds"] == monitor["memory_poll_seconds"] == 5
+
+
 def test(dual):
     with tempfile.TemporaryDirectory() as tmp:
         h = Path(tmp)
@@ -31,6 +45,8 @@ def test(dual):
         run(*args, "--apply")
         base = h / ".local/share/aurora-local"
         conf = h / ".config/noctalia/config.toml"
+        assert (base / "panels.py").is_file()
+        assert (base / "panel-fonts.conf").is_file()
         before = conf.read_bytes()
         run(*args, "--apply", ok=False)
         assert conf.read_bytes() == before
@@ -41,6 +57,7 @@ def test(dual):
                 run(cmd, d.name)
                 assert (base / "active").resolve() == base / d.name
                 cfg = tomllib.loads(conf.read_text())
+                check_bar(cfg)
                 widgets = cfg["desktop_widgets"]
                 assert len(widgets["widget_order"]) == (
                     2 if mode == "compact" else 4
@@ -77,6 +94,7 @@ def test(dual):
             print("Dual" if dual else "Single", mode, "OK", flush=True)
         for mode in ["focus", "game", "normal"]:
             run(cmd, mode)
+            check_bar(tomllib.loads(conf.read_text()))
         assert json.loads(run(cmd, "status").stdout)["options"]["mode"] == "normal"
         (base / "thorn/noctalia.toml").write_text("invalid [")
         before = conf.read_bytes()

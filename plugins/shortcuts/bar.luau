@@ -6,7 +6,7 @@ function onRightClick()
     noctalia.runAsync({"noctalia","msg","panel-toggle","control-center","system"})
 end
 function update()
-    barWidget.setGlyph("adjustments-horizontal")
+    barWidget.setGlyph("planet")
     barWidget.setGlyphColor("primary")
     barWidget.setText("")
     barWidget.setTooltip("Orbit  ·  Right-click for Noctalia")

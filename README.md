@@ -7,7 +7,11 @@
 
 ![Thorn in compact mode with a violet raven and three desktop actions](docs/screenshots/compact.png)
 
-**Thorn** opens with a clock and three actions. From left to right, open a terminal, browse files or bring up Tools. Move to the top edge to reveal the bar. Right-click the Orbit icon for Noctalia controls.
+**Thorn** opens in Compact mode. The three shortcuts under the clock open a terminal, the file manager and Tools. Click the planet on the top bar to open Orbit, or right-click it for Noctalia controls.
+
+The bar stays visible in both layouts. Noctalia shows CPU usage as a percentage and memory in use in GiB, refreshed every five seconds. The meters use the built-in system monitor.
+
+<p align="center"><img src="docs/screenshots/meters.png" width="270" alt="CPU usage and memory in use on the Thorn bar"></p>
 
 | [Hadal](themes/hadal) | [Static](themes/static) | [Malachite](themes/malachite) |
 |:---:|:---:|:---:|
@@ -32,10 +36,12 @@ Replace `DP-1` with your connector. The last command checks the installation wit
 
 | Compact · default | Full · optional |
 |:---:|:---:|
-| ![Compact clock on the companion screen](docs/screenshots/compact-side.png) | ![Full desktop with frame, date, seven shortcuts and top bar](docs/screenshots/full.png) |
+| ![Compact clock and three shortcuts](docs/screenshots/compact.png) | ![Full desktop with frame, date, seven shortcuts and top bar](docs/screenshots/full.png) |
 | `aurora-theme compact` | `aurora-theme full` |
 
-Each theme includes two wallpapers, a custom mark, a digital lock screen, window rules, terminal colors and a Zsh prompt. Compact hides the bar between uses and removes the frame and date. Full adds the illustrated frame, date and seven contextual actions. Both use the same keyboard layout. Noctalia handles Do Not Disturb and idle controls. Aurora does not toggle them when you change themes.
+Compact keeps the desktop to a clock and three actions. Full adds an illustrated frame, a date and seven shortcuts. Switch layouts from the bottom of Tools or use the commands above. Noctalia manages Do Not Disturb and idle controls independently of the theme.
+
+Each theme includes two wallpapers, a custom mark, a digital lock screen, window rules, terminal colors and a Zsh prompt. Open [Theme Settings](docs/screenshots/theme-settings.png) to pair two displays or apply a palette without changing the wallpaper.
 
 | Task | Command |
 |---|---|
@@ -47,23 +53,30 @@ Each theme includes two wallpapers, a custom mark, a digital lock screen, window
 | Change prompt modes inside Aurora Zsh | `shell-mode eco` · `shell-mode full` |
 | Inspect the current profile or validate every theme | `aurora-theme status` · `aurora-theme check` |
 
-## Tools on demand
+## Panels on demand
 
-| Orbit | Studio |
+**Tools** groups everyday actions by task. Use the header to jump to **Studio** for display settings, recording and window management. Both panels pick up the active palette when opened.
+
+| Tools · `aurora menu` | Studio · `aurora studio` |
 |:---:|:---:|
-| ![Orbit shortcuts](docs/screenshots/orbit.png) | ![Studio layout controls](docs/screenshots/studio.png) |
-| Calendar, projects, notes and Noctalia controls | Displays, layouts, recording and theme history |
+| ![Tools with workspace and utility actions](docs/screenshots/menu.png) | ![Studio with Normal, Focus and Game modes](docs/screenshots/studio.png) |
+
+| Orbit · `aurora-orbit center` | Wheel · `aurora-orbit wheel` |
+|:---:|:---:|
+| ![Orbit shortcuts and Noctalia controls](docs/screenshots/orbit.png) | ![Radial shortcuts](docs/screenshots/wheel.png) |
 
 <details>
-<summary>More screenshots and commands</summary>
+<summary>Theme gallery, display pairing and calendar</summary>
 
-| Tools · `aurora menu` | Wheel · `aurora-orbit wheel` |
+Open `aurora gallery` to browse the fourteen desktops.
+
+![Appearance gallery with theme colors and emblems](docs/screenshots/gallery.png)
+
+| Theme Settings · `aurora themes` | Calendar · `aurora-orbit calendar` |
 |:---:|:---:|
-| ![Tools](docs/screenshots/menu.png) | ![Radial shortcuts](docs/screenshots/wheel.png) |
+| ![Wallpaper pairing and palette controls](docs/screenshots/theme-settings.png) | ![Local calendar and tasks](docs/screenshots/calendar.png) |
 
-Use `aurora-orbit calendar` for local tasks and `aurora-orbit project` to select a Git working tree.
-
-![Local calendar](docs/screenshots/calendar.png)
+Use `aurora-orbit project` to select a Git working tree.
 
 </details>
 

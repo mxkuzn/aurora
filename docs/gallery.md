@@ -2,6 +2,18 @@
 
 [Home](../README.md) · [Install](install.md) · [Shell and apps](apps.md)
 
+## Pairing two displays
+
+Thorn pairs a raven on the main screen with a moth on the second. Run `aurora themes` to swap them, use the same picture on both displays or span a wallpaper across the pair.
+
+| Primary · Full | Companion · Full |
+|:---:|:---:|
+| ![Raven on the primary display](screenshots/full.png) | ![Moth on the secondary display](screenshots/full-side.png) |
+
+[View the companion in Compact](screenshots/compact-side.png) · [Browse the wallpaper selector](screenshots/gallery.png) · [Open the layout preview](screenshots/theme-settings.png)
+
+## All themes
+
 Each row shows a Compact desktop and its matching Orbit wheel. Open the companion link to view the full second-screen artwork. The two hex values are the primary and secondary accents.
 
 | Desktop | Orbit | Theme |

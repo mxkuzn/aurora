@@ -90,18 +90,25 @@ capsule_padding = 9
 type = "sysmon"
 stat = "cpu_usage"
 visualization = "none"
-show_glyph = true
+show_glyph = false
+custom_label = "CPU"
 show_value = true
-color = "primary"
+label_show_units = true
+label_min_width = 31
+color = "on_surface"
+icon_color = "primary"
 highlight_color = "error"
 
 [widget.ram]
 type = "sysmon"
-stat = "ram_pct"
+stat = "ram_used"
 visualization = "none"
+show_glyph = false
+custom_label = "RAM"
 show_value = true
-label_min_width = 30
-color = "on_surface_variant"
+label_show_units = true
+label_min_width = 58
+color = "on_surface"
 icon_color = "primary"
 highlight_color = "error"
 

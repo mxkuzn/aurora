@@ -1,5 +1,6 @@
 """Aurora desktop tools. All user interfaces and probes run on demand."""
 
+import math
 import os, sys, time, json, re, fcntl, socket, subprocess as sp, shutil, random, traceback
 from pathlib import Path as P
 import manage as m
@@ -504,6 +505,7 @@ def shot_file(name):
 
 
 def ui(page, arg=""):
+    import panels as ui_style
     import gi
 
     gi.require_version("Gtk", "3.0")
@@ -529,25 +531,7 @@ def ui(page, arg=""):
             for e in [L.Edge.RIGHT, L.Edge.BOTTOM]:
                 L.set_anchor(win, e, True)
                 L.set_margin(win, e, 23)
-    style = G.CssProvider()
-    rad = catalog[cur][1]
-    style.load_from_data(
-        f"""
- #studio, #studio * {{color:{fg};font:14px "Noto Sans"; text-shadow:none;box-shadow:none;}}
- #studio {{background:{bg};border:1px solid {line};border-radius:{rad}px;}}
- #studio button, #studio entry, #studio textview text {{background:{card};border:1px solid {line};padding:10px 13px;border-radius:{rad}px;}}
- #studio button:hover, #studio button:focus {{border-color:{a};background:{hi};}}
- #studio .focus {{border-color:{a};background:{hi};}}
- #studio .head {{font-size:23px;font-weight:800;}}
- #studio .tag {{font-size:12px;color:{a};font-weight:bold;letter-spacing:1px;}}
- #studio .muted {{font-size:13px;color:{sub};}}
- #studio .accent {{font-weight:bold;color:{gold};}}
- #studio viewport, #studio list {{background:transparent;}}
- #studio scrollbar slider {{background:{line};min-width:5px;}}
- #studio textview text {{font:15px "Noto Sans";}}
- """.encode()
-    )
-    G.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), style, 950)
+    ui_style.mount(win, cur)
 
     def add(parent, w, expand=False):
         parent.pack_start(w, expand, expand, 0)
@@ -580,7 +564,7 @@ def ui(page, arg=""):
 
     def btn(s, fn=None, selected=False, exit=True):
         w = G.Button()
-        w.add(label(s) if isinstance(s, str) else s)
+        w.add(ui_style.label(s, "buttontext", center=True) if isinstance(s, str) else s)
         if selected:
             cls(w, "focus")
 
@@ -607,10 +591,19 @@ def ui(page, arg=""):
         g = G.Grid(column_homogeneous=True, row_spacing=9, column_spacing=9)
         for i, t in enumerate(items):
             name, hint, fn, *s = t
-            z = box(False, 4)
-            add(z, label(name, "normal", 32))
-            if hint:
-                add(z, label(hint, "muted", 34))
+            glyph = {
+                "Check all 14 themes": "checks",
+                "History": "history",
+                "Cleanup": "trash",
+                "Code": "code",
+                "Play": "device-gamepad-2",
+                "Writing": "writing-sign",
+            }.get(name)
+            z = (
+                ui_style.tile(glyph, name, hint)
+                if glyph
+                else ui_style.label(name, "buttontext", center=True)
+            )
             g.attach(btn(z, fn, *s), i % count, i // count, 1, 1)
         add(parent, g)
 
@@ -647,8 +640,8 @@ def ui(page, arg=""):
 
     cfg = m.options()
     mode = cfg.get("mode", "normal")
-    root = box(False, 12)
-    root.set_border_width(15 if shot else 22)
+    root = box(False, 16 if page == "studio" else 12)
+    root.set_border_width(15 if shot else 23)
     win.add(root)
     titles = dict(
         sticky="Note",
@@ -669,32 +662,38 @@ def ui(page, arg=""):
         scenes="Scenes",
         scratch="Hidden Windows",
     )
-    hdr = row()
-    add(hdr, image(b / cur / "mark.svg", 36, 36))
-    title = add(hdr, box(False, 1), True)
-    add(title, label("AURORA   /   " + cur.upper(), "tag"))
-    add(title, label(titles[page], "head"))
-    if page not in ("shot", "memo", "keep"):
-        add(
-            hdr,
-            btn(
-                "Menu" if page == "studio" else "Studio",
-                lambda: (
-                    start(h / ".local/bin/aurora")
-                    if page == "studio"
-                    else tool("studio")
-                ),
-            ),
-        )
-    add(hdr, btn("✕"))
+
+    def navigate(act):
+        close()
+        start(h / ".local/bin/aurora", act)
+
+    def parent_page():
+        close()
+        tool("studio")
+
+    links = []
     if page == "studio":
-        root.set_size_request(760, -1)
-        r = row()
-        for key, text in [("normal", "Normal"), ("focus", "Focus"), ("game", "Game")]:
-            add(
+        links = [
+            ("planet", "Orbit", lambda: navigate("orbit")),
+            ("layout-grid", "Tools", lambda: navigate("menu")),
+        ]
+    elif page not in ("shot", "memo", "keep"):
+        links = [("arrow-left", "Studio", parent_page)]
+    ui_style.header(root, titles[page], links, close)
+    if page == "studio":
+        root.set_size_request(654, -1)
+        r = cls(row(), "rail")
+        r.set_homogeneous(True)
+        r.set_spacing(3)
+        for key, text, ic in [
+            ("normal", "Normal", "device-desktop"),
+            ("focus", "Focus", "focus"),
+            ("game", "Game", "device-gamepad-2"),
+        ]:
+            choice = add(
                 r,
                 btn(
-                    text,
+                    ui_style.pill(ic, text),
                     lambda k=key: m.adjust(
                         {"mode": k, "single": False, "steam_active": False}
                     ),
@@ -702,35 +701,64 @@ def ui(page, arg=""):
                 ),
                 True,
             )
-        grid(
-            root,
-            [
-                ("Theme & Layout", "Wallpaper, colors, favorites", "gallery"),
-                ("Displays", "Profiles, refresh rate, scale", "display"),
-                ("Windows & Workspaces", "Gaps and names", "windows"),
-                ("Picture in Picture", "Screen and position", "pip"),
-                ("Hidden Windows", "Hide or restore", "scratch"),
-                ("Scenes", "Code, play, writing", "scenes"),
-                ("Notepad", "Markdown and tasks", "memo"),
-                (
-                    "Stop recording" if recording() else "Screen Recording",
-                    "Source and audio",
-                    stop if recording() else "record",
-                ),
-                ("Screenshots", "Open latest", latest),
-                ("Storage", "Temperature and eject", "disks"),
-                ("Battery", "Power and time left", "battery"),
-                ("System", "Checks and maintenance", "system"),
-            ],
-            3,
-        )
-        add(
-            root,
-            label(
-                "Focus and Game hide desktop widgets. Return via Aurora → Studio → Normal.",
-                "muted",
+            choice.set_tooltip_text(
+                {
+                    "normal": "Show desktop widgets",
+                    "focus": "Hide desktop widgets and reduce gaps",
+                    "game": "Hide widgets, animations and transparency",
+                }[key]
+            )
+        rec = recording()
+        sections = [
+            (
+                "DESKTOP",
+                [
+                    (
+                        "Theme & layout",
+                        "Wallpaper, colors and favorites",
+                        "palette",
+                        "gallery",
+                    ),
+                    (
+                        "Displays",
+                        "Profiles, refresh rate and scale",
+                        "devices",
+                        "display",
+                    ),
+                    (
+                        "Windows & workspaces",
+                        "Gaps and workspace names",
+                        "layout-dashboard",
+                        "windows",
+                    ),
+                    (
+                        "Picture in picture",
+                        "Screen and placement",
+                        "picture-in-picture",
+                        "pip",
+                    ),
+                    ("Hidden windows", "Hide or restore windows", "eye-off", "scratch"),
+                    ("Scenes", "Code, play or write", "stack-2", "scenes"),
+                ],
             ),
-        )
+            (
+                "TOOLS & SYSTEM",
+                [
+                    ("Notepad", "Markdown and tasks", "notes", "memo"),
+                    (
+                        "Stop recording" if rec else "Screen recording",
+                        "Video and audio sources",
+                        "video",
+                        stop if rec else "record",
+                    ),
+                    ("Screenshots", "Open the latest capture", "screenshot", latest),
+                    ("Storage", "Drives and temperatures", "database", "disks"),
+                    ("Battery", "Power and time remaining", "battery-3", "battery"),
+                    ("System", "Checks and maintenance", "settings", "system"),
+                ],
+            ),
+        ]
+        ui_style.groups(root, sections, btn)
     elif page == "gallery":
         n = arg if arg in themes else cur
         fav = cfg.get("favorites", [])
@@ -745,17 +773,24 @@ def ui(page, arg=""):
             r = row()
             for (path, kind), display in zip(pictures, ("Primary", "Secondary")):
                 column = add(r, box(False, 6), True)
-                add(column, image(path, 412, 232))
+                add(column, ui_style.photo(path, 412, 232))
                 add(column, label(display + "    /    " + kind, "muted"))
         else:
-            add(root, image(b / n / "wallpaper.png", 780, 440))
+            add(root, ui_style.photo(b / n / "wallpaper.png", 780, 440))
         r = row()
+        r.set_homogeneous(True)
+        r.set_spacing(4)
         for i, t in enumerate(themes):
-            tag = label(
-                ("★" if t in fav else "") + str(i + 1),
-                "accent" if t in fav else "normal",
+            tag = image(b / t / "mark.svg", 25, 25)
+            if t in fav:
+                wrap = box(True, 1)
+                add(wrap, tag)
+                add(wrap, label("★", "accent"))
+                tag = wrap
+            tag.set_halign(G.Align.CENTER)
+            choice = cls(
+                add(r, btn(tag, lambda t=t: tool("gallery", t), n == t), True), "index"
             )
-            choice = add(r, btn(tag, lambda t=t: tool("gallery", t), n == t), True)
             choice.set_tooltip_text(t.title() + "  ·  " + catalog[t][0])
         r = row()
         for title, idx in [("‹", -1), ("›", 1)]:
@@ -785,18 +820,24 @@ def ui(page, arg=""):
                 ),
             )
         r = row()
-        add(r, btn("Full theme", lambda: apply_theme(n)), True)
+        add(
+            r,
+            btn(ui_style.pill("checks", "Full theme"), lambda: apply_theme(n), True),
+            True,
+        )
         add(r, btn("Wallpaper only", lambda: m.adjust({"wall": n})), True)
         add(r, btn("Colors only", lambda: apply_theme(n, True)), True)
         r = row()
-        active = m.wall_mode(cfg)
+        wall_layout = m.wall_mode(cfg)
 
         def layout_mode(key):
             m.adjust({"span": key == "span", "pair": key == "pair"})
             tool("gallery", n)
 
+        cls(r, "rail")
+        r.set_spacing(3)
         for key, title in [("pair", "Paired"), ("same", "Same"), ("span", "Span")]:
-            add(r, btn(title, lambda k=key: layout_mode(k), active == key), True)
+            add(r, btn(title, lambda k=key: layout_mode(k), wall_layout == key), True)
 
         def flip():
             m.adjust({"swap": not cfg.get("swap", False), "span": False, "pair": True})
@@ -805,8 +846,14 @@ def ui(page, arg=""):
         if duo:
             add(r, btn("Swap displays", flip), True)
         r = row()
-        add(r, btn("Gallery", lambda: start(h / ".local/bin/aurora", "gallery")))
-        add(r, btn("History", "history"))
+        add(
+            r,
+            btn(
+                ui_style.pill("layout-grid", "Gallery"),
+                lambda: start(h / ".local/bin/aurora", "gallery"),
+            ),
+        )
+        add(r, btn(ui_style.pill("history", "History"), "history"))
         add(
             r,
             label(
@@ -841,7 +888,7 @@ def ui(page, arg=""):
                             m.wall_mode(o)
                         ]
                     )
-                    + ("   ·   Mini" if x.get("minimal") else ""),
+                    + ("   ·   Compact" if x.get("minimal") else ""),
                     lambda i=i: m.adjust(back=i),
                 ),
             )
@@ -912,7 +959,8 @@ def ui(page, arg=""):
             2,
         )
         add(root, label("WORKSPACE SWITCHING", "tag"))
-        r = row()
+        r = cls(row(), "rail")
+        r.set_homogeneous(True)
         for k in [""] + [k for k, v in niri("outputs").items() if v["logical"]]:
             add(
                 r,
@@ -970,10 +1018,7 @@ def ui(page, arg=""):
         )
         add(
             root,
-            label(
-                "Detects games with an ID starting with steam_app_ followed by a number.",
-                "muted",
-            ),
+            label("Automatically use Game mode while playing a Steam game.", "muted"),
         )
         add(
             root,
@@ -993,7 +1038,11 @@ def ui(page, arg=""):
             )
             add(root, label("AUDIO SOURCE", "tag"))
             sources = [("", "Muted")]
-            for x in json.loads(get("pactl", "-f", "json", "list", "sources")):
+            try:
+                audio_inputs = json.loads(get("pactl", "-f", "json", "list", "sources"))
+            except (OSError, sp.SubprocessError, ValueError):
+                audio_inputs = []
+            for x in audio_inputs:
                 sources.append((x["name"], x["description"][:63]))
             audio = combo(root, sources)
             add(
@@ -1041,8 +1090,7 @@ def ui(page, arg=""):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             w = next(
-                (x for x in niri("windows") if x["title"] in ("Aurora · Notepad",)),
-                None,
+                (x for x in niri("windows") if x["title"] == "Aurora · Notepad"), None
             )
             if w:
                 act("focus-window", "--id", w["id"])
@@ -1231,10 +1279,27 @@ def ui(page, arg=""):
                 590 / max(v["x"] + v["width"] - x0 for _, v in o),
                 130 / max(v["y"] + v["height"] - y0 for _, v in o),
             )
+            left = (
+                w.get_allocated_width()
+                - max(v["x"] + v["width"] - x0 for _, v in o) * factor
+            ) / 2
             for k, v in o:
-                x = 8 + (v["x"] - x0) * factor
+                x = left + (v["x"] - x0) * factor + 3
                 y = 6 + (v["y"] - y0) * factor
-                cr.rectangle(x, y, v["width"] * factor - 6, v["height"] * factor - 6)
+                width = v["width"] * factor - 6
+                height = v["height"] * factor - 6
+                rad = min(12, width / 3, height / 3)
+                cr.new_sub_path()
+                for i, (dx, dy) in enumerate(
+                    [
+                        (width - rad, rad),
+                        (width - rad, height - rad),
+                        (rad, height - rad),
+                        (rad, rad),
+                    ]
+                ):
+                    cr.arc(x + dx, y + dy, rad, (i - 1) * math.pi / 2, i * math.pi / 2)
+                cr.close_path()
                 cr.set_source_rgb(*[z / 255 for z in bytes.fromhex(card[1:])])
                 cr.fill_preserve()
                 cr.set_source_rgb(*[z / 255 for z in bytes.fromhex(a[1:])])
@@ -1325,6 +1390,7 @@ def ui(page, arg=""):
 
         GLib.timeout_add(250, take)
     win.show_all()
+    ui_style.ready()
     G.main()
 
 

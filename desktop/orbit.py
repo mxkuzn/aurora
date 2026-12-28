@@ -218,6 +218,7 @@ def main(op="center", arg="", kind=""):
 
 
 def ui(op, arg):
+    import panels as ui_style
     import gi
 
     gi.require_version("Gtk", "3.0")
@@ -251,30 +252,7 @@ def ui(op, arg):
             for e, x in [(L.Edge.RIGHT, 18), (L.Edge.TOP, 49)]:
                 L.set_anchor(win, e, True)
                 L.set_margin(win, e, x)
-    css = G.CssProvider()
-    css.load_from_data(
-        f"""
- #orbit, #orbit * {{color:{text};font:14px "Inter";box-shadow:none;text-shadow:none;}}
- #orbit {{background:alpha({bg},0.96);border:1px solid {line};border-radius:{rad + 5}px;}}
- #orbit button,#orbit entry {{background:alpha({panel},.96);border:1px solid {line};border-radius:{rad}px;padding:10px 12px;}}
- #orbit button:hover,#orbit button:focus {{background:{hover};border-color:{accent};}}
- #orbit .lit {{color:{accent};font-weight:bold;}}
- #orbit .head {{font: bold 23px "Inter";letter-spacing:-.4px;}}
- #orbit .badge {{font:bold 12px "Inter";color:{accent};letter-spacing:1.6px;}}
- #orbit .dim {{color:{dim};font-size:13px;}}
- #orbit .detail {{font:bold 15px "Inter";color:{alt};}}
- #orbit .mark {{color:{accent};font: bold 30px "Inter";}}
- #orbit button.selected {{background:{hover};border-color:{accent};}}
- #orbit button.day {{padding:5px 8px;min-width:32px;}}
- #orbit button.node {{padding:2px 3px;border-radius:{rad * 2 + 3}px;}}
- #orbit .node label {{font: bold 13px "Inter";}}
- #orbit .node image {{color:{accent};}}
- #orbit .pill {{background:{panel};border:1px solid {line};border-radius:{rad}px;padding:12px;}}
- #orbit .close {{padding:4px 10px;}}
- #orbit separator {{background:{line};min-height:1px;}}
- """.encode()
-    )
-    G.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, 950)
+    ui_style.mount(win, n)
 
     def add(p, x, fill=False):
         p.pack_start(x, fill, fill, 0)
@@ -367,7 +345,7 @@ def ui(op, arg):
         ring = rt / (n + "-wheel.svg")
         artwork = f'<svg xmlns="http://www.w3.org/2000/svg" width="498" height="498" viewBox="0 0 498 498"><defs><radialGradient id="core"><stop stop-color="{hover}" stop-opacity=".64"/><stop offset="1" stop-color="{panel}" stop-opacity="0"/></radialGradient></defs><circle cx="249" cy="249" r="240" fill="url(#core)"/><g fill="none" stroke="{accent}" stroke-opacity=".4"><circle cx="249" cy="249" r="179"/><circle cx="249" cy="249" r="118"/><circle cx="249" cy="249" r="111" stroke-dasharray="2 7"/></g>'
         for i in range(8):
-            artwork += f'<g transform="rotate({i * 45 + 22.5},249,249)" stroke="{alt}" fill="{panel}"><path d="M249 57l5 13-5 13-5-13Z"/><path opacity=".6" d="M249 86v38M244 114l5 10 5-10"/></g>'
+            artwork += f'<g transform="rotate({i * 45 + 22.5},249,249)" fill="{accent}"><path d="M249 63l3.5 7-3.5 7-3.5-7Z"/></g>'
         m.put(ring, artwork + "</svg>")
         area.put(G.Image.new_from_file(str(ring)), 0, 0)
         area.put(mark(88), 205, 176)
@@ -391,12 +369,17 @@ def ui(op, arg):
         for j, (title, ic, fn) in enumerate(items):
             theta = math.pi * j / 4
             content = box(gap=5)
-            ic = (
-                ic + "-symbolic"
-                if G.IconTheme.get_default().has_icon(ic + "-symbolic")
-                else ic
-            )
-            icon = G.Image.new_from_icon_name(ic, G.IconSize.LARGE_TOOLBAR)
+            glyph = {
+                "Controls": "planet",
+                "Calendar": "calendar",
+                "Project": "git-branch",
+                "Files": "folder",
+                "Terminal": "terminal-2",
+                "Notes": "notes",
+                "Themes": "palette",
+                "Studio": "adjustments-horizontal",
+            }[title]
+            icon = ui_style.icon(glyph, "lg")
             add(content, icon, True)
             add(content, label(title, "normal", True))
             x = button(content, fn, "node")
@@ -410,39 +393,58 @@ def ui(op, arg):
         x.set_size_request(98, 29)
         area.put(x, 200, 308)
     else:
-        root = box(gap=12)
+        root = box(gap=10 if op == "calendar" else 13)
         root.set_border_width(21)
-        root.set_size_request(500, -1)
+        root.set_size_request(
+            416 if op == "center" else 452 if op == "calendar" else 490, -1
+        )
         win.add(root)
-        r = add(root, box(True, 12))
-        add(r, mark(50))
         title = {
             "center": "Orbit",
             "calendar": "Calendar",
             "project": "Project",
             "system": "System",
         }.get(op, "Aurora")
-        col = add(r, box(gap=3), True)
-        add(col, label(n.upper() + "    /    AURORA", "badge"))
-        add(col, label(title, "head"))
-        if op != "center":
-            add(r, button("Back", back, "close"))
-        add(r, button("×", close, "close"))
-        add(root, G.Separator())
+        ui_style.header(
+            root,
+            title,
+            [] if op == "center" else [("arrow-left", "Orbit", back)],
+            close,
+        )
     if op == "center":
-        row(
-            ("Themes", lambda: action("gallery")),
-            ("Studio", lambda: action("studio")),
-            ("System", lambda: go("system")),
+        cells = G.Grid(column_homogeneous=True, row_spacing=9, column_spacing=9)
+        for i, (caption, glyph, fn) in enumerate(
+            [
+                ("Themes", "palette", lambda: action("gallery")),
+                ("Studio", "adjustments-horizontal", lambda: action("studio")),
+                ("System", "activity", lambda: go("system")),
+                ("Calendar", "calendar", lambda: go("calendar")),
+                ("Project", "git-branch", lambda: go("project")),
+                ("Notes", "notes", lambda: action("memo")),
+            ]
+        ):
+            tile = box(gap=7)
+            add(tile, ui_style.icon(glyph, "lg"))
+            add(tile, label(caption, "normal", True))
+            cells.attach(button(tile, fn, "shortcut"), i % 3, i // 3, 1, 1)
+        add(root, cells)
+        r = add(root, box(True))
+        r.set_homogeneous(True)
+        add(
+            r,
+            button(
+                ui_style.pill("settings", "Noctalia"),
+                lambda: panel_open("system"),
+                "nav",
+            ),
+            True,
         )
-        row(
-            ("Calendar", lambda: go("calendar")),
-            ("Project", lambda: go("project")),
-            ("Notes", lambda: action("memo")),
-        )
-        row(
-            ("Noctalia controls", lambda: panel_open("system")),
-            ("Tools", lambda: action("menu")),
+        add(
+            r,
+            button(
+                ui_style.pill("layout-grid", "Tools"), lambda: action("menu"), "nav"
+            ),
+            True,
         )
     elif op == "system":
         cap("TEMPERATURES & USAGE")
@@ -530,7 +532,7 @@ def ui(op, arg):
         add(
             r,
             button(
-                "‹",
+                ui_style.icon("chevron-left", "sm"),
                 lambda: goto((first - datetime.timedelta(1)).replace(day=1)),
                 "close",
             ),
@@ -539,7 +541,7 @@ def ui(op, arg):
         add(
             r,
             button(
-                "›",
+                ui_style.icon("chevron-right", "sm"),
                 lambda: goto((first + datetime.timedelta(32)).replace(day=1)),
                 "close",
             ),
@@ -564,6 +566,7 @@ def ui(op, arg):
                 if number == day.day:
                     cls(x, "selected")
                 add(r, x, True)
+        add(root, G.Separator())
         cap("EVENTS    /    " + day.strftime("%d.%m"))
 
         def update(idx=None, remove=False):
@@ -616,6 +619,7 @@ def ui(op, arg):
         "key-press-event", lambda w, e: close() if e.keyval == Gdk.KEY_Escape else False
     )
     win.show_all()
+    ui_style.ready()
     if preview:
 
         def take():

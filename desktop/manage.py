@@ -212,10 +212,9 @@ def appearance(name):
 
 
 def minimal(text):
-    text = text.replace("auto_hide = false", "auto_hide = true")
     text = re.sub(
         r'(?m)^end = \["cpu".*',
-        'end = ["network", "volume", "battery", "notifications", "orbit"]',
+        'end = ["cpu", "ram", "network", "volume", "battery", "notifications", "orbit"]',
         text,
     )
     widgets = tomllib.loads(text)["desktop_widgets"]["widget_order"]
@@ -266,7 +265,7 @@ def render(name, first=False):
     if mode == "game":
         text = re.sub(
             r"(?m)^background_opacity = .+$", "background_opacity = 1.0", text
-        ).replace("auto_hide = false", "auto_hide = true")
+        )
     return {
         nc: text,
         state: settings(read(state) or initial, name, palette(name), wallpaper(name)),

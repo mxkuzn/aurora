@@ -17,7 +17,7 @@ sudo pacman -S --needed git python niri noctalia foot thunar tmux fzf zsh \
   ttf-jetbrains-mono-nerd inter-font
 ```
 
-Install Cinzel for the display clock. Font fallback can change the spacing. The [app guide](apps.md) lists optional tools. Check the installed versions and connector names.
+Install Cinzel for the display clock. The GTK panels use the Tabler font and icon map shipped with Noctalia under `/usr/share/noctalia/assets/fonts`. If every button shows the same fallback icon, check for `noctalia-tabler.ttf` and `tabler.json` in that directory. Font fallback can change the spacing. The [app guide](apps.md) lists optional tools. Check the installed versions and connector names.
 
 ```sh
 niri --version
@@ -60,6 +60,12 @@ aurora-theme check
 ```
 
 Start `noctalia` once in a terminal for the current session, or log out and back in. Complete any first-run setup and keep the custom palette. Use an English session locale for English system dates. The project does not change your system locale, lock timeout or keyboard layouts. Test locking and unlocking in the new account before relying on it.
+
+## Verify the desktop
+
+After launching Noctalia, check that the top bar shows **CPU** in percent and **RAM** in GiB. Open `aurora menu` and choose **Switch to full**. The frame, date and extra actions should appear. Choose **Switch to compact** to return. The bar remains visible in both layouts, including Focus and Game modes.
+
+Run `aurora-theme check` to validate the installed theme configurations. The command leaves the active theme in place.
 
 ## Optional helpers
 

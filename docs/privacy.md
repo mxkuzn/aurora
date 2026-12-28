@@ -18,7 +18,7 @@ Most wallpapers were generated for Aurora. Vesper, Pulsar and Taiga use new geom
 
 ## Repeat the checks
 
-Run from a clean Git checkout with the dependencies in the [install guide](install.md). The smoke suite also requires the native build packages. It creates temporary home directories, checks both display counts and both desktop densities, runs the configuration validators, checks Zsh startup and exercises a failed switch and retirement.
+Run from a clean Git checkout with the dependencies in the [install guide](install.md). The smoke suite also requires the native build packages. It creates temporary home directories, checks both display counts, both desktop layouts, the visible bar and its resource meters, runs the configuration validators, checks Zsh startup and exercises a failed switch and retirement.
 
 ```sh
 python tests/audit.py

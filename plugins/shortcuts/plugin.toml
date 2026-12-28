@@ -1,6 +1,6 @@
 id = "aurora/shortcuts"
 name = "Aurora · Quick Actions"
-version = "2.1.0"
+version = "2.2.1"
 author = "aurora"
 plugin_api = 57
 [[desktop_widget]]

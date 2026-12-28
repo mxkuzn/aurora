@@ -219,6 +219,7 @@ def command(m):
 
 
 def show(m):
+    import panels as ui_style
     import gi
 
     gi.require_version("Gtk", "3.0")
@@ -258,29 +259,7 @@ def show(m):
         elif full:
             for e in [L.Edge.LEFT, L.Edge.RIGHT, L.Edge.TOP, L.Edge.BOTTOM]:
                 L.set_anchor(win, e, True)
-    rad = catalog[cur][1]
-    css = G.CssProvider()
-    css.load_from_data(
-        f"""
- #base, #base * {{font-family:"Noto Sans"; color:{fg};font-size:14px; text-shadow:none; box-shadow:none;}}
- #base {{background:{bg};border:1px solid {line};}}
- #base button, #base entry {{background:{card};border:1px solid {line};padding:10px 15px;border-radius:{rad}px;}}
- #base button:hover,#base button:focus {{border-color:{a};background:{hi};}}
- #base button:active {{background:{line};}}
- #base .head {{font-size:25px;font-weight:800;letter-spacing:-.4px;}}
- #base .tag {{font-size:11px;color:{a};font-weight:bold;letter-spacing:1.6px;}}
- #base .hint {{font-size:13px;color:{sub};}}
- #base .key {{font-family:"JetBrainsMono Nerd Font";font-size:13px;color:{gold};font-weight:bold;}}
- #base .card {{padding:8px;}}
- #base button.current {{border-color:{a};background:{hi};}}
- #base .hero {{font-size:30px;color:{gold};}}
- #base .danger label {{color:{red};}}
- #base scrollbar slider {{background:{line};min-width:4px;}}
- #base list, #base row, #base viewport {{background:transparent;}}
- #base row:hover {{background:{card};}}
- """.encode()
-    )
-    G.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, 900)
+    ui_style.mount(win, cur, full)
 
     def box(horizontal=False, space=10):
         return G.Box(
@@ -322,7 +301,11 @@ def show(m):
 
     def btn(text, act=None, style="normal"):
         w = cls(G.Button(), style)
-        w.add(lab(text) if isinstance(text, str) else text)
+        w.add(
+            ui_style.label(text, "buttontext", center=True)
+            if isinstance(text, str)
+            else text
+        )
         if act is not None:
             w.connect("clicked", lambda *_: go(act))
         return w
@@ -346,10 +329,13 @@ def show(m):
     win.connect(
         "key-press-event", lambda w, e: close() if e.keyval == Gdk.KEY_Escape else False
     )
-    root = box(False, 18)
-    root.set_border_width(24 if not shelf else 14)
+    root = box(False, 16)
+    root.set_border_width(23 if not shelf else 18)
+    if m in ("clip", "colors", "hud", "steam"):
+        root.set_size_request(394, -1)
     win.add(root)
     if full:
+        cls(root, "dialog")
         root.set_valign(G.Align.CENTER)
         root.set_halign(G.Align.CENTER)
     titles = {
@@ -364,25 +350,28 @@ def show(m):
         "apps": "Apps",
         "steam": "Steam Library",
     }
-    head = add(root, box(True, 18))
-    if not shelf:
-        add(head, image(d / "mark.svg", 40, 40))
-    col = add(head, box(False, 2), True)
-    add(col, lab("AURORA   /   " + cur.upper(), "tag"))
-    add(col, lab(titles[m], "head"))
-    if m not in ("menu", "shelf", "session", "hud"):
-        add(head, btn("Menu", "menu"))
-    x = add(head, btn("✕"))
-    x.connect("clicked", close)
+    links = []
+    if m == "menu":
+        links = [
+            ("planet", "Orbit", lambda: go("orbit")),
+            ("adjustments-horizontal", "Studio", lambda: go("studio")),
+        ]
+    elif m not in ("shelf", "session", "hud"):
+        links = [("arrow-left", "Tools", lambda: go("menu"))]
+    ui_style.header(root, titles[m], links, close)
 
     def grid(actions, cols):
         grid = G.Grid(column_spacing=10, row_spacing=10, column_homogeneous=True)
         for j, (title, desc, ic, act) in enumerate(actions):
-            row = box(True, 13)
-            add(row, icon(ic))
-            stack = add(row, box(False, 3), True)
-            add(stack, lab(title))
-            add(stack, lab(desc, "hint"))
+            sym = {
+                "Yazi": "folder",
+                "Neovim": "code",
+                "Chrome": "brand-chrome",
+                "Telegram": "brand-telegram",
+                "Obsidian": "notes",
+                "Steam": "brand-steam",
+            }[title]
+            row = ui_style.tile(sym, title, desc)
             grid.attach(btn(row, act), j % cols, j // cols, 1, 1)
         add(root, grid)
 
@@ -400,41 +389,26 @@ def show(m):
             else 2
         )
         gridbox = G.Grid(column_spacing=12, row_spacing=12, column_homogeneous=True)
-        visible = 868 if cols == 5 else min(675, max(310, geom.height - 230))
+        visible = min(659, max(310, geom.height - 223))
         view = add(root, scroll(gridbox, cols * 282, visible))
 
         def focus_current():
             adj = view.get_vadjustment()
-            adj.set_value(max(0, (themes.index(cur) // cols) * 315 - 18))
+            adj.set_value(max(0, (themes.index(cur) // cols) * 242 - 18))
             return False
 
         GLib.idle_add(focus_current)
         for j, n in enumerate(themes):
             pal = palette(n)
             col = box(False, 9)
-            add(col, image(b / n / "wallpaper.png", 248, 146))
+            add(col, ui_style.photo(b / n / "wallpaper.png", 246, 133))
             title = add(col, box(True))
             add(title, image(b / n / "mark.svg", 25, 25))
-            add(title, lab(n.title(), "head"), True)
-            add(title, lab("●" if n == cur else f"{j + 1:02}", "tag"))
+            add(title, lab(n.title(), "title"), True)
+            add(title, ui_style.palette_strip([pal[2], pal[3], pal[4]]))
+            if n == cur:
+                add(title, ui_style.icon("checks", "sm"))
             add(col, lab(catalog[n][0], "hint"))
-            sw = add(col, box(True, 0))
-            sw.set_homogeneous(True)
-            for color in [pal[1], pal[2], pal[3], pal[4], pal[5]]:
-                v = G.DrawingArea()
-                v.set_size_request(20, 8)
-
-                def draw(w, cr, color=color):
-                    cr.set_source_rgb(*[v / 255 for v in bytes.fromhex(color[1:])])
-                    cr.paint()
-
-                v.connect("draw", draw)
-                add(sw, v, True)
-            term = lab("", "key")
-            term.set_markup(
-                f'<span foreground="{pal[2]}">❯ </span><span foreground="{pal[3]}">cd</span> <span foreground="{pal[6]}">~/Pictures</span>'
-            )
-            add(col, term)
             button = btn(col, n, "card")
             if n == cur:
                 cls(button, "current")
@@ -443,59 +417,73 @@ def show(m):
             guide = box(False, 11)
             guide.set_valign(G.Align.CENTER)
             guide.set_halign(G.Align.CENTER)
-            add(guide, lab("AURORA    /    14", "tag"))
+            add(guide, ui_style.icon("keyboard", "lg"))
             add(guide, lab("Controls", "head"))
             add(guide, lab("aurora-theme toggle", "key"))
             add(guide, lab("Next theme", "hint"))
             add(guide, lab("aurora-theme minimal", "key"))
-            add(guide, lab("Minimal mode", "hint"))
+            add(guide, lab("Toggle compact desktop", "hint"))
             gridbox.attach(guide, 4, 2, 1, 1)
         r = add(root, box(True))
-        add(r, btn("Preview, favorites and span", "themes"), True)
-        add(r, btn("Theme History", "history-style"))
-        add(r, btn("Studio", "studio"))
+        add(r, ui_style.palette_strip([a, c, gold, line]))
+        add(r, lab(cur.title() + "   ·   " + catalog[cur][0], "hint"), True)
+        add(r, btn(ui_style.pill("history", "History"), "history-style", "nav"))
+        add(r, btn(ui_style.pill("adjustments-horizontal", "Studio"), "studio", "nav"))
+        add(r, btn(ui_style.pill("palette", "Theme settings"), "themes", "current"))
     elif m == "menu":
-        grid(
-            [
-                (
-                    "Themes",
-                    "Wallpaper gallery",
-                    "preferences-desktop-wallpaper",
-                    "gallery",
-                ),
-                ("Shelf", "Transfer files", "folder-download", "shelf"),
-                ("Shortcuts", "Search commands", "input-keyboard", "keys"),
-                ("Read text", "English", "edit-select-all", "ocr"),
-                ("Scan QR", "Copy contents", "camera-photo", "qr"),
-                ("Color Picker", "HEX, RGB and history", "color-select", "colors"),
-                ("Window", "PID, CPU and memory", "utilities-system-monitor", "hud"),
-                ("Mixer", "App volume", "audio-volume-high", "mixer"),
-                ("Clipboard", "Text and images", "edit-paste", "clip"),
-                ("Symbols", "Search emoji", "face-smile", "emoji"),
-                ("Apps", "Editors and themes", "applications-system", "apps"),
-                ("Session", "Power and lock", "system-shutdown", "session"),
-            ],
-            3,
-        )
-        add(root, btn("Orbit     /     Calendar, projects and notes", "orbit"))
-        add(
-            root,
-            btn(
-                "Studio     /     Displays, recording, modes, windows and maintenance",
-                "studio",
-                "current",
+        root.set_size_request(654, -1)
+        sections = [
+            (
+                "WORKSPACE",
+                [
+                    ("Themes", "Browse wallpapers and colors", "palette", "gallery"),
+                    ("Shelf", "Drag files between windows", "folder", "shelf"),
+                    ("Shortcuts", "Find a key binding", "keyboard", "keys"),
+                    ("Apps", "Editors and app themes", "apps", "apps"),
+                    ("Active window", "Process and memory usage", "app-window", "hud"),
+                    ("Session", "Lock, sleep or power off", "power", "session"),
+                ],
             ),
-        )
+            (
+                "UTILITIES",
+                [
+                    ("Read text", "English OCR", "text-recognition", "ocr"),
+                    ("Scan QR", "Copy the decoded text", "qrcode", "qr"),
+                    (
+                        "Color picker",
+                        "Sample colors and view history",
+                        "color-picker",
+                        "colors",
+                    ),
+                    ("Clipboard", "Text and image history", "clipboard", "clip"),
+                    ("Symbols", "Search emoji", "mood-smile", "emoji"),
+                    (
+                        "Volume mixer",
+                        "Adjust each app",
+                        "adjustments-horizontal",
+                        "mixer",
+                    ),
+                ],
+            ),
+        ]
+        ui_style.groups(root, sections, btn)
+        footer = add(root, box(True, 10))
+        mini = (b / "minimal").is_file()
+        add(footer, ui_style.palette_strip([a, c, gold, line]))
+        add(footer, lab("Compact desktop" if mini else "Full desktop", "hint"), True)
         add(
-            root,
+            footer,
             btn(
-                "Restore full desktop"
-                if (b / "minimal").exists()
-                else "Compact desktop   ·   clock and three actions",
+                ui_style.pill(
+                    "switch-horizontal",
+                    "Switch to full" if mini else "Switch to compact",
+                ),
                 "minimal",
+                "nav",
             ),
         )
     elif m == "apps":
+        root.set_size_request(536, -1)
         grid(
             [
                 ("Yazi", "Files and previews", "system-file-manager", "yazi"),
@@ -515,22 +503,22 @@ def show(m):
         add(
             root,
             btn(
-                "Chrome   ·   Theme and new tab folders",
+                ui_style.pill("folder", "Browser theme and new tab files"),
                 lambda: start("nautilus", str(d)),
             ),
         )
         add(
             root,
             btn(
-                "App theme setup guide",
+                ui_style.pill("file-text", "App theme guide"),
                 lambda: start("gio", "open", str(b / "Apps.txt")),
             ),
         )
     elif m == "steam":
         games = box()
+        library = h / ".local/share/Steam/steamapps/libraryfolders.vdf"
         for folder in re.findall(
-            r'"path"\s+"([^"]+)"',
-            (h / ".local/share/Steam/steamapps/libraryfolders.vdf").read_text(),
+            r'"path"\s+"([^"]+)"', library.read_text() if library.is_file() else ""
         ):
             for f in (P(folder) / "steamapps").glob("appmanifest_*.acf"):
                 appid = f.stem.split("_")[-1]
@@ -622,7 +610,14 @@ def show(m):
             GLib.timeout_add(450, update)
         GLib.timeout_add(4400, close)
     elif m == "colors":
-        add(root, btn("Pick a color on screen", "color"))
+        add(
+            root,
+            btn(
+                ui_style.pill("color-picker", "Pick a color on screen"),
+                "color",
+                "current",
+            ),
+        )
         path = store / "colors.json"
         colors = json.loads(path.read_text()) if path.exists() else []
         if not colors:
@@ -648,7 +643,10 @@ def show(m):
             if run(["wl-paste", "--list-types"], capture_output=True).returncode == 0
             else []
         )
-        add(root, btn("Clipboard history", "history"))
+        add(
+            root,
+            btn(ui_style.pill("history", "Clipboard history"), "history", "current"),
+        )
 
         def save(image=False):
             import tempfile
@@ -696,6 +694,7 @@ def show(m):
         items = {}
         rows = box()
         area = add(root, scroll(rows, 360, 196))
+        cls(area, "drop")
         area.drag_dest_set(G.DestDefaults.ALL, [], Gdk.DragAction.COPY)
         area.drag_dest_add_uri_targets()
         allbutton = add(root, btn("Drag all"))
@@ -732,7 +731,7 @@ def show(m):
         area.connect("drag-data-received", receive)
         add(root, lab("Closing the shelf leaves the originals untouched.", "hint"))
     elif m == "session":
-        add(root, image(d / "sigil.svg", 330, 142))
+        add(root, image(d / "sigil.svg", 306, 128))
         motto = add(
             root,
             lab(
@@ -786,14 +785,18 @@ def show(m):
             ("Shut down", "system-shutdown", "shutdown"),
         ]:
             col = box()
-            col.set_border_width(14)
+            col.set_border_width(9)
             add(
                 col,
-                G.Image.new_from_icon_name(
-                    ic + "-symbolic"
-                    if G.IconTheme.get_default().has_icon(ic + "-symbolic")
-                    else ic,
-                    G.IconSize.DIALOG,
+                ui_style.icon(
+                    {
+                        "lock": "lock",
+                        "lock-and-suspend": "moon",
+                        "logout": "logout",
+                        "reboot": "refresh",
+                        "shutdown": "power",
+                    }[act],
+                    "lg",
                 ),
             )
             lbl = add(col, lab(title))
@@ -836,6 +839,7 @@ def show(m):
 
         GLib.timeout_add(450, save_shot)
     win.show_all()
+    ui_style.ready()
     G.main()
 
 

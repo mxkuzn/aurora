@@ -19,7 +19,14 @@ function update()
     pending = false
     noctalia.setUpdateInterval(3600000)
     noctalia.layer.hide("frame")
-    if noctalia.getSetting("desktop_widgets.enabled") then
+    local conf = noctalia.getSetting("desktop_widgets")
+    local framed = false
+    if conf and conf.enabled and conf.widget_order then
+        for _,id in ipairs(conf.widget_order) do
+            if id:match("^aura%-") then framed = true break end
+        end
+    end
+    if framed then
         noctalia.layer.show("frame")
     end
 end
