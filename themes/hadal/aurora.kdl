@@ -27,12 +27,14 @@ animations {
         custom-shader r"
 vec4 open_color(vec3 g, vec3 sz) {
     float p = niri_clamped_progress;
+    float sweep = (.46*(1.-g.y)+.08*sin(11.*g.x+4.*p)+.12*sin(5.*g.x));
+    float a=smoothstep(.0,.30,p*1.14-sweep)*smoothstep(.0,.15,p);
+    if (a <= 0.) return vec4(0.);
     vec2 uv = (g.xy - .5) / (.975 + .025*p) + .5;
     vec2 d = min(uv, 1.-uv)*sz.xy;
     float rim = 1. - smoothstep(.5,3.,min(d.x,d.y));
     vec4 c = texture2D(niri_tex,(niri_geo_to_tex*vec3(uv,1.)).xy);
-    float sweep = (.46*(1.-g.y)+.08*sin(11.*g.x+4.*p)+.12*sin(5.*g.x));
-    float a=smoothstep(.0,.30,p*1.14-sweep)*smoothstep(.0,.15,p);
+    if (min(d.x,d.y) >= 3.) return vec4(c.rgb * (.62+.38*p),c.a)*a;
     c.rgb = mix(c.rgb * (.62+.38*p), vec3(0.235,0.906,0.859)*c.a, rim*4.*p*(1.-p));
     vec2 gap=min(g.xy,1.-g.xy)*sz.xy;
     float corner=(1.-smoothstep(1.6,2.8,min(gap.x,gap.y)))*(1.-smoothstep(12.,17.,max(gap.x,gap.y)-38.*(1.-p)));
@@ -57,9 +59,15 @@ float fibre(vec2 p) {
 }
 vec4 close_color(vec3 g,vec3 sz) {
     float p=niri_clamped_progress;
+    // Outside the dissolve edge the bounded noise cannot change the pixel.
+    float baseDistance=max(0.,.65*length(g.xy-.5)+.075*sin(8.*g.x+4.*p))+.04-p*1.19;
+    if (baseDistance <= -0.124) return vec4(0.);
+    if (baseDistance >= .051)
+        return texture2D(niri_tex,(niri_geo_to_tex*g).xy)*(1.-smoothstep(.88,1.,p));
     vec2 t=g.xy*sz.xy/94.+niri_random_seed*7.;
     float ragged=.1*fibre(t*.5);
     float d=max(0.,.65*length(g.xy-.5)+.075*sin(8.*g.x+4.*p))+ragged+.04-p*1.19;
+    if (d <= -.012) return vec4(0.);
     vec4 c=texture2D(niri_tex,(niri_geo_to_tex*g).xy);
     float fire=1.-smoothstep(.0,.049,d);
     c.rgb=mix(c.rgb,mix(vec3(0.376,0.608,1.000),vec3(0.235,0.906,0.859),fire)*c.a,fire);
@@ -101,7 +109,7 @@ window-rule {
     default-window-height { fixed 600; }
 }
 layer-rule {
-    match namespace="^noctalia-(launcher|notification|osd|session|window-switcher).*"
+    match namespace="^noctalia-(launcher|osd|session|window-switcher).*"
     background-effect {
         blur true
         xray true
@@ -109,7 +117,7 @@ layer-rule {
     }
 }
 layer-rule {
-    match namespace="^noctalia-(panel|attached-panel|floating-panel|control-center|settings)(-.*)?$"
+    match namespace="^noctalia-(notification|panel|attached-panel|floating-panel|control-center|settings)(-.*)?$"
     background-effect {
         blur false
     }

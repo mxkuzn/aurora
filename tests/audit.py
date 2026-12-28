@@ -1,5 +1,6 @@
 """Offline release checks. Run after staging, then scan the committed history separately."""
 
+import hashlib
 import json, re, struct, subprocess as sp, tomllib, unicodedata, xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
@@ -46,12 +47,17 @@ def main():
     files = (
         sp.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")[:-1]
     )
-    check(bool(files), "index")
+    check("docs/thorn.mp4" in files, "walkthrough")
     count = 0
     for name in files:
         path = root / name
         check(not path.is_symlink() and english(name), path)
         data = path.read_bytes()
+        if name == "docs/thorn.mp4":
+            # Only the reviewed, silent screen recording belongs in this release.
+            expected = "292b92c49046ad596cfde8fc7abe6634a9d843123c74dd4b2becc95e0f2a1201"
+            check(hashlib.sha256(data).hexdigest() == expected, path)
+            continue
         if name.endswith(".png"):
             png(data, path)
             count += 1

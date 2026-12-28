@@ -7,6 +7,10 @@
 
 ![Thorn in compact mode with a violet raven and three desktop actions](docs/screenshots/compact.png)
 
+**[Watch the Thorn walkthrough · 37 seconds · 1080p](https://raw.githubusercontent.com/mxkuzn/aurora/main/docs/thorn.mp4)**
+
+Follow the gold click markers from Tools to the theme gallery and Studio. Switch to Full, open the calendar and find Orbit on the top bar. [MP4 in this checkout](docs/thorn.mp4)
+
 **Thorn** opens in Compact mode. The three shortcuts under the clock open a terminal, the file manager and Tools. Click the planet on the top bar to open Orbit, or right-click it for Noctalia controls.
 
 The bar stays visible in both layouts. Noctalia shows CPU usage as a percentage and memory in use in GiB, refreshed every five seconds. The meters use the built-in system monitor.
@@ -18,6 +22,8 @@ The bar stays visible in both layouts. Noctalia shows CPU usage as a percentage 
 | ![Hadal](docs/screenshots/desktops/hadal.png) | ![Static](docs/screenshots/desktops/static.png) | ![Malachite](docs/screenshots/desktops/malachite.png) |
 
 [See all 14 desktops, companion wallpapers and radial menus →](docs/gallery.md)
+
+[Rendering benchmarks and the notification fix](docs/rendering.md) cover all fourteen themes.
 
 ## Start here
 

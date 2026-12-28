@@ -6,7 +6,7 @@
 
 Aurora targets a Linux user session on Wayland with systemd. The tested host used Manjaro, Niri 26.04, Noctalia 5.8.0 with plugin API 57, Python 3.14 and the default XDG paths. Python 3.11 or newer is required for `tomllib`. Other compositor and plugin versions need separate testing.
 
-Start with an unprivileged user, a working Niri session and an unused Noctalia profile. Run the installer before launching Noctalia for the first time. The installer expects an absolute home directory without spaces, symlinked parents or special characters. Reserve roughly 200 MiB for a checkout and installation, plus packages and caches.
+Start with an unprivileged user, a working Niri session and an unused Noctalia profile. Run the installer before launching Noctalia for the first time. The installer expects an absolute home directory without spaces, symlinked parents or special characters. Reserve roughly 300 MiB for a checkout and installation, plus packages and caches.
 
 On Manjaro with current package databases, install the following from the distribution repositories. Package availability can vary by distribution. Verify that `noctalia --version` reports the intended shell before proceeding.
 

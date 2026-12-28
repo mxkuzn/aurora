@@ -20,6 +20,20 @@ def check_bar(cfg):
     assert monitor["cpu_poll_seconds"] == monitor["memory_poll_seconds"] == 5
 
 
+def check_notifications(appearance):
+    import re
+
+    # Check every layer rule that matches the actual Noctalia toast namespace.
+    matching = []
+    for block in re.findall(r"(?ms)^layer-rule \{(.*?)^\}", appearance):
+        patterns = re.findall(r'match namespace="([^"]+)"', block)
+        if any(re.search(expr, "noctalia-notification") for expr in patterns):
+            matching.append(block)
+    rules = "\n".join(matching)
+    assert "blur false" in rules and "blur true" not in rules
+    assert "xray true" not in rules and 'block-out-from "screencast"' in rules
+
+
 def test(dual):
     with tempfile.TemporaryDirectory() as tmp:
         h = Path(tmp)
@@ -70,9 +84,10 @@ def test(dual):
                     )
                 assert not cfg["weather"]["enabled"]
                 assert not (h / ".config/niri/config.kdl").exists()
-                assert (
-                    "binds {" not in (h / ".config/niri/aurora-local.kdl").read_text()
-                )
+                appearance = (h / ".config/niri/aurora-local.kdl").read_text()
+                assert "binds {" not in appearance
+                assert appearance.count("custom-shader") == 2
+                check_notifications(appearance)
                 state = tomllib.loads(
                     (h / ".local/state/noctalia/settings.toml").read_text()
                 )
@@ -94,6 +109,7 @@ def test(dual):
             print("Dual" if dual else "Single", mode, "OK", flush=True)
         for mode in ["focus", "game", "normal"]:
             run(cmd, mode)
+            check_notifications((h / ".config/niri/aurora-local.kdl").read_text())
             check_bar(tomllib.loads(conf.read_text()))
         assert json.loads(run(cmd, "status").stdout)["options"]["mode"] == "normal"
         (base / "thorn/noctalia.toml").write_text("invalid [")

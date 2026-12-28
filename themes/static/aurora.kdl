@@ -27,11 +27,12 @@ animations {
         custom-shader r"
 vec4 open_color(vec3 g,vec3 sz) {
     float p=niri_clamped_progress;
+    float d=p*1.2 - (.68*g.x+.32*g.y);
+    if (d <= 0.) return vec4(0.);
     float y=floor(g.y*sz.y/24.);
     float shift=(fract(sin(y*7.31+floor(p*8.))*178.32)-.5)*(1.-p)*.042;
     vec2 a=(niri_geo_to_tex*vec3(g.x+shift,g.y,1.)).xy;
     vec4 c=texture2D(niri_tex,a);
-    float d=p*1.2 - (.68*g.x+.32*g.y);
     c.rgb=mix(c.rgb,vec3(.87,.42,.98)*c.a,1.-smoothstep(.0,.06,d));
     vec2 gap=min(g.xy,1.-g.xy)*sz.xy;
     float corner=(1.-smoothstep(1.6,2.8,min(gap.x,gap.y)))*(1.-smoothstep(12.,17.,max(gap.x,gap.y)-38.*(1.-p)));
@@ -55,6 +56,7 @@ vec4 close_color(vec3 g,vec3 sz) {
     vec2 a=(niri_geo_to_tex*vec3(uv,1.)).xy;
     vec2 offset=vec2(.01*sin(p*3.14159),0.);
     vec4 c=texture2D(niri_tex,a);
+    if (p >= .91) return vec4(vec3(.96,.72,1.)*c.a,c.a)*(1.-smoothstep(.90,1.,p));
     c.r=texture2D(niri_tex,a+offset).r;
     c.b=texture2D(niri_tex,a-offset).b;
     c.rgb=mix(c.rgb,vec3(.96,.72,1.)*c.a,smoothstep(.51,.91,p));
@@ -96,7 +98,7 @@ window-rule {
     default-window-height { fixed 600; }
 }
 layer-rule {
-    match namespace="^noctalia-(launcher|notification|osd|session|window-switcher).*"
+    match namespace="^noctalia-(launcher|osd|session|window-switcher).*"
     background-effect {
         blur true
         xray true
@@ -104,7 +106,7 @@ layer-rule {
     }
 }
 layer-rule {
-    match namespace="^noctalia-(panel|attached-panel|floating-panel|control-center|settings)(-.*)?$"
+    match namespace="^noctalia-(notification|panel|attached-panel|floating-panel|control-center|settings)(-.*)?$"
     background-effect {
         blur false
     }

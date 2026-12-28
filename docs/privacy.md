@@ -6,7 +6,7 @@
 
 The release contains selected source files, generated themes, local plugins and anonymous previews. No VM, browser profile, shell database, message history, private calendar, weather location or prebuilt helper executable is needed. The installer renders paths and connector names locally. Weather and Noctalia telemetry are disabled in the supplied templates.
 
-Most wallpapers were generated for Aurora. Vesper, Pulsar and Taiga use new geometric primary artwork in this edition. The companion illustrations were generated separately. Desktop captures use an isolated headless Wayland session with Noctalia. GTK previews use offscreen windows. The captures show sample dates, hardware indicators and workspace numbers. The headless compositor used for screenshots was Sway. Niri rules were validated independently.
+Most wallpapers were generated for Aurora. Vesper, Pulsar and Taiga use new geometric primary artwork in this edition. The companion illustrations were generated separately. Desktop captures use an isolated headless Wayland session with Noctalia. GTK previews use offscreen windows. The captures show sample dates, hardware indicators and workspace numbers. The headless compositor used for screenshots was Sway. Niri rules were validated independently. The [Thorn walkthrough](thorn.mp4) records an isolated Sway session with a fresh Aurora profile. English captions and gold click markers were added afterward. The file has one video track and no audio.
 
 ## Local data
 
@@ -28,7 +28,7 @@ gitleaks dir . --redact
 gitleaks git . --redact
 ```
 
-The offline audit checks tracked text, language, PNG chunk types, file formats and documentation links. Review every screenshot visually before publishing changes. Automated scans can miss sensitive content. Never copy your installed home directory into a release.
+The offline audit checks tracked text, language, PNG chunk types, file formats and documentation links. The audit also checks the walkthrough against its reviewed SHA-256 digest. Review new screenshots, video frames and media metadata before updating that digest. Automated scans can miss sensitive content. Never copy your installed home directory into a release.
 
 ## Credits and permissions
 
