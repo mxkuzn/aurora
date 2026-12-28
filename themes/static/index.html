@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>STATIC</title>
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#ff3553;--gold:#ffcc77;--ink:#0b080e;--lilac:#d397ff}
+body{margin:0;min-height:100svh;display:flex;align-items:center;
+background:linear-gradient(90deg,rgba(8,4,11,.83),rgba(8,4,11,.6) 32%,transparent 65%),url(wallpaper.png) 63% 50%/cover fixed var(--ink);
+color:#f3e5ff;font:500 16px Inter,sans-serif}
+main{width:clamp(420px,36vw,665px);margin:7vh 0 7vh 7vw}
+header{display:flex;gap:14px;align-items:center;color:var(--gold);font:700 clamp(12px,1vw,17px) "JetBrainsMono Nerd Font",monospace;letter-spacing:.14em}
+header img{width:2.4em}
+time{font-variant-numeric:tabular-nums}
+header span{color:var(--red)}
+h1{font:400 clamp(118px,11vw,205px)/1 Anton,Impact,sans-serif;width:max-content;margin:.17em 0 .30em;position:relative;
+color:var(--lilac);letter-spacing:-.02em;transform:skew(-11deg) rotate(-4deg);text-shadow:3px 4px 0 #380e4d}
+h1:before{content:"STATIC";position:absolute;color:var(--red);clip-path:polygon(0 78%,100% 48%,100% 61%,0 87%);transform:translateX(-.05em)}
+h1:after{content:"";position:absolute;background:var(--red);inset:56% -9% 27% -5%;clip-path:polygon(0 93%,48% 49%,22% 64%,100% 0,95% 16%,19% 100%,36% 75%)}
+form{display:flex;box-shadow:5px 5px 0 #34123f;background:#110a18f5;border:1px solid #8754ac;margin-bottom:32px}
+form:focus-within{border-color:var(--gold)}
+input,button{color:inherit;font:inherit;border:none}
+input{width:100%;min-width:0;background:transparent;padding:18px 20px;outline:none}
+input::placeholder{color:#ceb4df}
+button{color:#160612;background:var(--red);font-size:27px;font-weight:900;cursor:pointer;width:68px}
+button:hover,button:focus-visible{background:var(--gold)}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+a{display:flex;gap:12px;align-items:center;font-size:15px;text-decoration:none;color:#f4e3ff;padding:15px 2px;border-top:1px solid #ac7cc15c}
+a:before{content:"//";font:bold 14px monospace;color:var(--red)}
+a:after{content:"↗";margin-left:auto;color:var(--lilac)}
+a:hover,a:focus-visible{color:var(--gold);background:#341243a6}
+@media(max-width:850px){body{background-position:72% center}main{width:min(82vw,425px);margin-inline:auto;background:#0b0611c9;padding:26px}h1{font-size:min(24vw,117px)}a{font-size:14px}nav{gap:0 12px}}
+@media(max-width:480px){nav{grid-template-columns:1fr}main{width:94vw}header{gap:8px;font-size:11px}}
+a{border-radius:2px}.crest img{transition:transform .28s ease}.crest img:hover{transform:rotate(-9deg) scale(1.09)}@media(prefers-reduced-motion:reduce){.crest img{transition:none}}</style>
+<main>
+<header><img alt="" src="mark.svg"><time></time><span>///</span><div id="day"></div></header>
+<h1>STATIC</h1>
+<form action="https://duckduckgo.com/" method="get" role="search">
+<input name="q" placeholder="Search DuckDuckGo" aria-label="Search query" required autocomplete="off">
+<button aria-label="Search">→</button></form>
+<nav aria-label="Links">
+<a href="https://wiki.archlinux.org/">ArchWiki</a>
+<a href="https://github.com/">GitHub</a>
+<a href="https://niri-wm.github.io/niri/">Niri</a>
+<a href="https://docs.noctalia.dev/noctalia/v5.8.0/">Noctalia</a>
+<a href="https://aur.archlinux.org/">AUR</a>
+<a href="https://www.reddit.com/r/unixporn/">r/unixporn</a>
+</nav>
+</main>
+<script>
+function tick(){
+ const d = new Date();
+ document.querySelector("time").textContent=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+ document.getElementById("day").textContent=d.toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short"}).toUpperCase();
+}
+tick(); setInterval(tick,10000);
+</script>
+</html>

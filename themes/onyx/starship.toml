@@ -1,0 +1,25 @@
+format = "$username$hostname$directory$git_branch$git_status$cmd_duration$line_break$character"
+add_newline = true
+[username]
+show_always = true
+style_user = "bold #09080d bg:#ff456a"
+format = "[ ◊  $user ]($style)[](fg:#ff456a bg:#52202f)"
+[directory]
+style = "bold #ededf8 bg:#52202f"
+format = "[ $path$read_only ]($style)[](fg:#52202f) "
+truncation_length = 4
+[git_branch]
+style = "bold #ff456a"
+format = "[$symbol$branch ]($style)"
+[git_status]
+style = "bold #ff5675"
+[cmd_duration]
+style = "#8d8792"
+[character]
+success_symbol = "[◊](bold #ff456a) [❯](bold #a9b6ce)"
+error_symbol = "[╱╱✗](bold #ff5675)"
+
+[hostname]
+ssh_only = true
+format = "[  SSH · $hostname  ]($style)"
+style = "bold #09080d bg:#a9b6ce"

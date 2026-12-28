@@ -1,0 +1,27 @@
+@define-color accent_color #3ce7db;
+@define-color accent_bg_color #103e4c;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #040e18;
+@define-color view_bg_color #040e18;
+@define-color headerbar_bg_color #061622;
+@define-color sidebar_bg_color #04101b;
+@define-color theme_selected_bg_color #0f3c4a;
+@define-color destructive_bg_color #144f5b;
+@define-color warning_color #3ce7db;
+@define-color error_color #ff778e;
+@define-color borders #0b2d3e;
+
+@define-color theme_selected_fg_color #c1f5f6;
+@define-color theme_bg_color #040e18;
+@define-color theme_base_color #040e18;
+@define-color theme_fg_color #a5f2f0;
+@define-color theme_text_color #91f0ec;
+@define-color headerbar_fg_color #65ebe3;
+@define-color sidebar_fg_color #3ce7db;
+@define-color link_color #3ce7db;
+@define-color success_color #3ce7db;
+@define-color destructive_color #ff778e;
+button, entry, spinbutton { border-radius: 2px; }
+selection { background-color: #114350; color: #c4f5f6; }
+popover > contents { background: #040e18; border: 1px solid #0c3141; color: #d7f7fa; }
+popover modelbutton:hover { background: #0c3141; color: #3ce7db; }

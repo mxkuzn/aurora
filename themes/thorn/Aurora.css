@@ -1,0 +1,8 @@
+.theme-dark {
+ --background-primary:#0b0810; --background-secondary:#21152f; --background-primary-alt:#21152f;
+ --background-modifier-border:#4e3968; --background-modifier-hover:#44315c; --text-normal:#f1e8ff; --text-muted:#c3bad1;
+ --interactive-accent:#c096fa; --text-on-accent:#0b0810; --text-accent:#c096fa; --text-accent-hover:#e35175;
+ --link-color:#c096fa; --link-external-color:#e35175; --h1-color:#e35175; --h2-color:#c096fa; --h3-color:#d175ba;
+ --code-normal:#e35175; --code-background:#21152f; --tag-color:#c096fa; --blockquote-border-color:#c096fa;
+ --text-selection:#44315c; --tab-text-color-active:#e35175; --nav-item-color-active:#c096fa; --graph-line:#4e3968;
+}

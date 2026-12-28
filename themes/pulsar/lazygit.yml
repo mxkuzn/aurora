@@ -1,0 +1,7 @@
+# Aurora Orbit · pulsar
+gui:
+  theme:
+    activeBorderColor: ["#ff709b", bold]
+    inactiveBorderColor: ["#434a76"]
+    selectedLineBgColor: ["#482451"]
+    optionsTextColor: ["#8ecaff"]

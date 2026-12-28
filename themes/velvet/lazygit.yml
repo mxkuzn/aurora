@@ -1,0 +1,7 @@
+# Aurora Orbit · velvet
+gui:
+  theme:
+    activeBorderColor: ["#ff8db6", bold]
+    inactiveBorderColor: ["#733c58"]
+    selectedLineBgColor: ["#683550"]
+    optionsTextColor: ["#ebab80"]

@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Pulsar",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        9,
+        13,
+        32
+      ],
+      "frame_inactive": [
+        27,
+        33,
+        71
+      ],
+      "toolbar": [
+        27,
+        33,
+        71
+      ],
+      "tab_text": [
+        233,
+        234,
+        255
+      ],
+      "tab_background_text": [
+        198,
+        200,
+        231
+      ],
+      "bookmark_text": [
+        142,
+        202,
+        255
+      ],
+      "ntp_background": [
+        9,
+        13,
+        32
+      ],
+      "ntp_text": [
+        233,
+        234,
+        255
+      ],
+      "ntp_link": [
+        255,
+        112,
+        155
+      ],
+      "button_background": [
+        27,
+        33,
+        71
+      ],
+      "omnibox_background": [
+        9,
+        13,
+        32
+      ],
+      "omnibox_text": [
+        233,
+        234,
+        255
+      ],
+      "toolbar_button_icon": [
+        255,
+        112,
+        155
+      ]
+    }
+  }
+}

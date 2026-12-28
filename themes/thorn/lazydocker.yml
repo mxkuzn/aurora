@@ -1,0 +1,7 @@
+# Aurora Orbit · thorn
+gui:
+  theme:
+    activeBorderColor: ["#c096fa", bold]
+    inactiveBorderColor: ["#4e3968"]
+    selectedLineBgColor: ["#44315c"]
+    optionsTextColor: ["#e35175"]

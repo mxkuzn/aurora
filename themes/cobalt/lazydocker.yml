@@ -1,0 +1,7 @@
+# Aurora Orbit · cobalt
+gui:
+  theme:
+    activeBorderColor: ["#729dff", bold]
+    inactiveBorderColor: ["#2d4788"]
+    selectedLineBgColor: ["#273f7e"]
+    optionsTextColor: ["#ff794f"]

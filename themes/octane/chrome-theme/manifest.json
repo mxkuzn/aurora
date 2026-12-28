@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Octane",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        13,
+        14,
+        17
+      ],
+      "frame_inactive": [
+        37,
+        38,
+        42
+      ],
+      "toolbar": [
+        37,
+        38,
+        42
+      ],
+      "tab_text": [
+        244,
+        241,
+        234
+      ],
+      "tab_background_text": [
+        198,
+        196,
+        192
+      ],
+      "bookmark_text": [
+        255,
+        171,
+        66
+      ],
+      "ntp_background": [
+        13,
+        14,
+        17
+      ],
+      "ntp_text": [
+        244,
+        241,
+        234
+      ],
+      "ntp_link": [
+        255,
+        73,
+        61
+      ],
+      "button_background": [
+        37,
+        38,
+        42
+      ],
+      "omnibox_background": [
+        13,
+        14,
+        17
+      ],
+      "omnibox_text": [
+        244,
+        241,
+        234
+      ],
+      "toolbar_button_icon": [
+        255,
+        73,
+        61
+      ]
+    }
+  }
+}

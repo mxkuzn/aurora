@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Venom",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        12,
+        16,
+        10
+      ],
+      "frame_inactive": [
+        34,
+        41,
+        27
+      ],
+      "toolbar": [
+        34,
+        41,
+        27
+      ],
+      "tab_text": [
+        237,
+        244,
+        216
+      ],
+      "tab_background_text": [
+        192,
+        199,
+        174
+      ],
+      "bookmark_text": [
+        210,
+        149,
+        255
+      ],
+      "ntp_background": [
+        12,
+        16,
+        10
+      ],
+      "ntp_text": [
+        237,
+        244,
+        216
+      ],
+      "ntp_link": [
+        188,
+        250,
+        63
+      ],
+      "button_background": [
+        34,
+        41,
+        27
+      ],
+      "omnibox_background": [
+        12,
+        16,
+        10
+      ],
+      "omnibox_text": [
+        237,
+        244,
+        216
+      ],
+      "toolbar_button_icon": [
+        188,
+        250,
+        63
+      ]
+    }
+  }
+}

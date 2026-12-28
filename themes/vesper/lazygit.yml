@@ -1,0 +1,7 @@
+# Aurora Orbit · vesper
+gui:
+  theme:
+    activeBorderColor: ["#eeae71", bold]
+    inactiveBorderColor: ["#65322a"]
+    selectedLineBgColor: ["#65202a"]
+    optionsTextColor: ["#ffd18b"]

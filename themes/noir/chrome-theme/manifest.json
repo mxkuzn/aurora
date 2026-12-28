@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Noir",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        9,
+        10,
+        11
+      ],
+      "frame_inactive": [
+        36,
+        38,
+        41
+      ],
+      "toolbar": [
+        36,
+        38,
+        41
+      ],
+      "tab_text": [
+        218,
+        219,
+        221
+      ],
+      "tab_background_text": [
+        178,
+        179,
+        181
+      ],
+      "bookmark_text": [
+        163,
+        167,
+        172
+      ],
+      "ntp_background": [
+        9,
+        10,
+        11
+      ],
+      "ntp_text": [
+        218,
+        219,
+        221
+      ],
+      "ntp_link": [
+        247,
+        247,
+        242
+      ],
+      "button_background": [
+        36,
+        38,
+        41
+      ],
+      "omnibox_background": [
+        9,
+        10,
+        11
+      ],
+      "omnibox_text": [
+        218,
+        219,
+        221
+      ],
+      "toolbar_button_icon": [
+        247,
+        247,
+        242
+      ]
+    }
+  }
+}

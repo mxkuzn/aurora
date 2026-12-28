@@ -1,0 +1,7 @@
+# Aurora Orbit · hadal
+gui:
+  theme:
+    activeBorderColor: ["#3ce7db", bold]
+    inactiveBorderColor: ["#185d66"]
+    selectedLineBgColor: ["#15525d"]
+    optionsTextColor: ["#609bff"]

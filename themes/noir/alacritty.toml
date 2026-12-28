@@ -1,0 +1,23 @@
+[window]
+opacity = 0.90
+[colors.primary]
+background = "#090a0b"
+foreground = "#dadbdd"
+[colors.normal]
+black = "#242629"
+red = "#c7c7c7"
+green = "#dbdbdb"
+yellow = "#ebebeb"
+blue = "#afafaf"
+magenta = "#f7f7f2"
+cyan = "#c8c8c8"
+white = "#b2b3b5"
+[colors.bright]
+black = "#848688"
+red = "#cfd0d0"
+green = "#dbdbdc"
+yellow = "#e4e4e5"
+blue = "#c1c2c3"
+magenta = "#ebebe9"
+cyan = "#d0d0d1"
+white = "#dadbdd"

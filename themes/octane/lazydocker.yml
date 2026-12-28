@@ -1,0 +1,7 @@
+# Aurora Orbit · octane
+gui:
+  theme:
+    activeBorderColor: ["#ff493d", bold]
+    inactiveBorderColor: ["#62302f"]
+    selectedLineBgColor: ["#552e2e"]
+    optionsTextColor: ["#ffab42"]

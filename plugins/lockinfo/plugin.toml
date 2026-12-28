@@ -1,0 +1,11 @@
+id = "aurora/lockinfo"
+name = "Aurora · Lock"
+version = "1.0.0"
+author = "aurora"
+plugin_api = 57
+[[desktop_widget]]
+id = "status"
+entry = "status.luau"
+[[desktop_widget]]
+id = "poem"
+entry = "poem.luau"

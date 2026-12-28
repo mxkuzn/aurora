@@ -1,0 +1,7 @@
+# Aurora Orbit · sirocco
+gui:
+  theme:
+    activeBorderColor: ["#ff804a", bold]
+    inactiveBorderColor: ["#6c3729"]
+    selectedLineBgColor: ["#603026"]
+    optionsTextColor: ["#ffb337"]

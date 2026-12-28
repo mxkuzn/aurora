@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Vesper",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        16,
+        10,
+        11
+      ],
+      "frame_inactive": [
+        41,
+        19,
+        22
+      ],
+      "toolbar": [
+        41,
+        19,
+        22
+      ],
+      "tab_text": [
+        249,
+        230,
+        206
+      ],
+      "tab_background_text": [
+        220,
+        191,
+        169
+      ],
+      "bookmark_text": [
+        255,
+        209,
+        139
+      ],
+      "ntp_background": [
+        16,
+        10,
+        11
+      ],
+      "ntp_text": [
+        249,
+        230,
+        206
+      ],
+      "ntp_link": [
+        238,
+        174,
+        113
+      ],
+      "button_background": [
+        41,
+        19,
+        22
+      ],
+      "omnibox_background": [
+        16,
+        10,
+        11
+      ],
+      "omnibox_text": [
+        249,
+        230,
+        206
+      ],
+      "toolbar_button_icon": [
+        238,
+        174,
+        113
+      ]
+    }
+  }
+}

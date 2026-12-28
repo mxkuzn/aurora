@@ -1,0 +1,11 @@
+@-moz-document url("about:newtab"), url("about:home") {
+  body {
+    background: linear-gradient(#0910166a,#080f15a6), url("wallpaper.png") center / cover fixed no-repeat #080f15 !important;
+    --newtab-background-color: #0a1219 !important;
+    --newtab-background-color-secondary: #101e26 !important;
+    --newtab-text-primary-color: #d7e9ed !important;
+    --newtab-primary-action-background: #9adbd2 !important;
+    --newtab-focus-outline: #9adbd2 !important;
+  }
+  .search-handoff-button { background-color: #0d181ff5 !important; color: #c9e6e7 !important; border-radius: 4px !important; border-inline-start: 4px solid #9adbd2 !important; }
+}

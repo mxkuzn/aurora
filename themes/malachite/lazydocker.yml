@@ -1,0 +1,7 @@
+# Aurora Orbit · malachite
+gui:
+  theme:
+    activeBorderColor: ["#60deab", bold]
+    inactiveBorderColor: ["#265f4b"]
+    selectedLineBgColor: ["#225542"]
+    optionsTextColor: ["#e5bc6f"]

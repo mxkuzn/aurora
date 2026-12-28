@@ -1,0 +1,8 @@
+#!/bin/bash
+p=$1
+if [[ -d $p ]];then
+ eza --color=always --icons=always --group-directories-first -- "$p" |head -60
+elif [[ -f $p && ! -L $p ]];then
+ case "${p##*/}" in .env*|*.key|*.pem|id_*|*credentials*|*secret*) echo 'Preview hidden';; *)
+ bat --color=always --paging=never --style=plain --line-range=:70 -- "$p" 2>/dev/null |cut -c1-400;; esac
+fi

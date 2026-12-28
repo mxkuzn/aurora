@@ -1,0 +1,55 @@
+@define-color accent_color #bcfa3f;
+@define-color accent_bg_color #34411f;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #0c100a;
+@define-color view_bg_color #0c100a;
+@define-color headerbar_bg_color #13170f;
+@define-color sidebar_bg_color #0e120b;
+@define-color theme_selected_bg_color #323f1f;
+@define-color destructive_bg_color #425422;
+@define-color warning_color #bcfa3f;
+@define-color error_color #ff6b8b;
+@define-color borders #262f1c;
+
+@define-color theme_selected_fg_color #e6f5c2;
+@define-color theme_bg_color #0c100a;
+@define-color theme_base_color #0c100a;
+@define-color theme_fg_color #ddf6a7;
+@define-color theme_text_color #d7f793;
+@define-color headerbar_fg_color #c9f867;
+@define-color sidebar_fg_color #bcfa3f;
+@define-color link_color #bcfa3f;
+@define-color success_color #bcfa3f;
+@define-color destructive_color #ff6b8b;
+button, entry, spinbutton { border-radius: 2px; }
+selection { background-color: #384620; color: #e7f5c5; }
+
+.thunar toolbar { background: #12160e; padding: 5px 6px; border-bottom: 1px solid #394921; }
+.thunar toolbar button { color: #bcfa3f; }
+.thunar toolbar button:hover { color: #c5f95c; background: #28311c; }
+.thunar toolbar entry { background: #0c100a; color: #cbf86d; border: 1px solid #33401f; }
+.thunar .standard-view .view { background-color: #0c100a; color: #d9f69b; }
+.thunar .standard-view .view:selected { background-color: #323e1f; color: #e3f5b9; }
+.thunar .sidebar .view, .thunar .sidebar treeview { background-color: #10140d; color: #cef877; padding: 4px 3px; }
+.thunar .sidebar .view:selected, .thunar .sidebar treeview:selected {
+  background: #28301c; color: #caf86a; box-shadow: inset 3px 0 #bcfa3f;
+}
+.thunar statusbar { color: #bcfa3f; background: #0c100a; border-top: 1px solid #2e3a1e; }
+.thunar menubar { background-color: #0e130c; color: #bcfa3f; }
+
+/* Aurora menus and system prompts */
+menu, .menu, popover.background, messagedialog .dialog-action-area {
+    background-color: #0c100a; color: #edf4d8; border: 1px solid #2a331d;
+    border-radius: 2px; padding: 5px;
+}
+menu menuitem { padding: 6px 12px; color: #edf4d8; }
+menu menuitem:hover, menu menuitem:focus { background: #2a331d; color: #bcfa3f; box-shadow: inset 2px 0 #ff6b8b; }
+menu separator { background: #2a331d; min-height: 1px; }
+messagedialog.background, dialog.background { background: #0c100a; color: #edf4d8; }
+dialog button.suggested-action { background: #2a331d; color: #edf4d8; border-bottom: 2px solid #bcfa3f; }
+dialog entry:focus { border-color: #bcfa3f; }
+
+/* Orbit · miniature frames and selection */
+.thunar .view:selected, .thunar .standard-view .view:selected {background-color: #445723;color:#edf4d8;border-radius:2px;box-shadow:inset 0 -2px #bcfa3f;}
+.thunar .view:hover {box-shadow:inset 0 -1px #d295ff;}
+.thunar .sidebar .view:selected {color:#bcfa3f;background-color:#22291b;}

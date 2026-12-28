@@ -1,0 +1,7 @@
+# Aurora Orbit · static
+gui:
+  theme:
+    activeBorderColor: ["#ce9aff", bold]
+    inactiveBorderColor: ["#523362"]
+    selectedLineBgColor: ["#472261"]
+    optionsTextColor: ["#f3c370"]

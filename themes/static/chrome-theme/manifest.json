@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Static",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        12,
+        8,
+        16
+      ],
+      "frame_inactive": [
+        33,
+        19,
+        45
+      ],
+      "toolbar": [
+        33,
+        19,
+        45
+      ],
+      "tab_text": [
+        248,
+        237,
+        255
+      ],
+      "tab_background_text": [
+        203,
+        183,
+        217
+      ],
+      "bookmark_text": [
+        243,
+        195,
+        112
+      ],
+      "ntp_background": [
+        12,
+        8,
+        16
+      ],
+      "ntp_text": [
+        248,
+        237,
+        255
+      ],
+      "ntp_link": [
+        206,
+        154,
+        255
+      ],
+      "button_background": [
+        33,
+        19,
+        45
+      ],
+      "omnibox_background": [
+        12,
+        8,
+        16
+      ],
+      "omnibox_text": [
+        248,
+        237,
+        255
+      ],
+      "toolbar_button_icon": [
+        206,
+        154,
+        255
+      ]
+    }
+  }
+}

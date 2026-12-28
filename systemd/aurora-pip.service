@@ -1,0 +1,17 @@
+[Unit]
+Description=Follow Niri workspace changes with picture-in-picture windows
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+ConditionEnvironment=NIRI_SOCKET
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/aurora-local/pip-follow/pip
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+Environment=LC_ALL=C.UTF-8
+
+[Install]
+WantedBy=graphical-session.target

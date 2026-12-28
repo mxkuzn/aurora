@@ -1,0 +1,13 @@
+{
+  "logo":{"type":"file","source":"~/.local/share/aurora-local/velvet/fastfetch/logo.txt","color":{"1":"magenta","2":"magenta","3":"yellow"},"padding":{"right":3}},
+  "display":{"separator":"  ","color":{"keys":"magenta","title":"yellow"}},
+  "modules":[
+    "title",
+    {"type":"kernel","key":"󰌽  kernel","format":"{release}"},
+    {"type":"wm","key":"󰖲  window","format":"{pretty-name}"},
+    {"type":"terminal","key":"  client","format":"{pretty-name}"},
+    {"type":"shell","key":"  shell ","format":"{pretty-name}"},
+    {"type":"memory","key":"󰍛  memory","format":"{used} / {total}"},
+    {"type":"uptime","key":"  uptime"}
+  ]
+}

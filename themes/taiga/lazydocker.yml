@@ -1,0 +1,7 @@
+# Aurora Orbit · taiga
+gui:
+  theme:
+    activeBorderColor: ["#9adbd2", bold]
+    inactiveBorderColor: ["#345460"]
+    selectedLineBgColor: ["#264b51"]
+    optionsTextColor: ["#9fc9ee"]

@@ -1,0 +1,7 @@
+# Aurora Orbit · noir
+gui:
+  theme:
+    activeBorderColor: ["#f7f7f2", bold]
+    inactiveBorderColor: ["#5f6161"]
+    selectedLineBgColor: ["#525455"]
+    optionsTextColor: ["#a3a7ac"]

@@ -1,0 +1,5 @@
+#!/bin/bash
+state="${XDG_STATE_HOME:-$HOME/.local/state}/aurora-shell"
+export ATUIN_CONFIG_DIR="${0%/*}/../atuin" ATUIN_DATA_DIR="$state/atuin"
+export XDG_CONFIG_HOME="$state/config" XDG_DATA_HOME="$state/data" XDG_CACHE_HOME="$state/cache" XDG_STATE_HOME="$state/state"
+exec "${AU_ATUIN:-/usr/bin/atuin}" "$@"

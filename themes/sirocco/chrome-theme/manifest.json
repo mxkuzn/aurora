@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Sirocco",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        21,
+        13,
+        17
+      ],
+      "frame_inactive": [
+        51,
+        26,
+        28
+      ],
+      "toolbar": [
+        51,
+        26,
+        28
+      ],
+      "tab_text": [
+        247,
+        237,
+        239
+      ],
+      "tab_background_text": [
+        204,
+        191,
+        193
+      ],
+      "bookmark_text": [
+        255,
+        179,
+        55
+      ],
+      "ntp_background": [
+        21,
+        13,
+        17
+      ],
+      "ntp_text": [
+        247,
+        237,
+        239
+      ],
+      "ntp_link": [
+        255,
+        128,
+        74
+      ],
+      "button_background": [
+        51,
+        26,
+        28
+      ],
+      "omnibox_background": [
+        21,
+        13,
+        17
+      ],
+      "omnibox_text": [
+        247,
+        237,
+        239
+      ],
+      "toolbar_button_icon": [
+        255,
+        128,
+        74
+      ]
+    }
+  }
+}

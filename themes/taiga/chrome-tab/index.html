@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Taiga</title>
+<link rel="icon" href="mark.svg">
+<style>
+:root{color-scheme:dark;--gold:#9adbd2;--line:#8ec2c15c;--ivory:#d7e9ed}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;align-items:center;color:var(--ivory);font:500 16px Inter,sans-serif;
+background:linear-gradient(90deg,#080f15fc 0%,#080f15e8 23%,#080f15b8 34%,#08101600 51%),url(wall.png) 49% center/cover no-repeat fixed #080f15}
+main{width:clamp(360px,29vw,610px);margin:7vh 0 7vh 5vw;text-align:center}
+.crest{display:flex;align-items:center;gap:18px;justify-content:center}
+.crest:before,.crest:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#9adbd2)}
+.crest:after{transform:rotate(180deg)}
+img{width:clamp(58px,4.7vw,98px);filter:drop-shadow(0 2px 12px #536e7a6b)}
+h1{font:500 clamp(72px,6.35vw,135px)/1.12 Cinzel,serif;letter-spacing:.045em;text-indent:.045em;margin:.16em 0 .1em;color:var(--gold);background:linear-gradient(#d7e9ed 20%,#9adbd2 55%,#82aab1 89%);background-clip:text;-webkit-text-fill-color:transparent}
+header{display:flex;justify-content:center;align-items:center;gap:17px;font-size:clamp(12px,.86vw,17px);font-weight:550;letter-spacing:.18em;}
+header b{font-size:15px;color:#ff8176}
+time{font-variant-numeric:tabular-nums}
+form{display:flex;margin:clamp(30px,5vh,58px) 0 20px;align-items:center;gap:10px;padding-left:19px;border:1px solid #85b1b6;outline:1px solid #7da1ab5e;outline-offset:4px;
+background:linear-gradient(100deg,#0b151cee,#0c171efa);color:var(--gold);box-shadow:0 6px 21px #0006}
+form:focus-within{border-color:var(--ivory);outline-color:#9adbd2aa}
+input,button{background:none;border:0;color:inherit;font:inherit}
+input{width:100%;min-width:0;outline:none;padding:17px 4px;color:#d7e9ed;font-weight:400}
+input::placeholder{color:#b2e1dd}
+button{color:#c9e6e7;cursor:pointer;width:62px;background:#304651;align-self:stretch;border-left:1px solid #85b1b6}
+button:hover,button:focus-visible{background:#58737f}
+svg{display:block;width:21px;height:21px;margin:auto;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+a{display:flex;gap:12px;align-items:center;color:#d4e8ec;font-size:clamp(15px,1vw,20px);padding:17px 7px;text-decoration:none;border-bottom:1px solid var(--line);transition:color .15s,background .15s}
+a svg{margin:0;color:var(--gold)}
+a:after{content:"↗";color:#8dc1c1;margin-left:auto;font-size:.81em}
+a:hover,a:focus-visible{background:#1c303a9c;color:#d1e8ea}
+@media(max-width:1050px){body{background-position:45% center}main{background:#080f15de;padding:28px;width:min(460px,85vw);margin-inline:auto;border:1px solid var(--line)}h1{font-size:clamp(40px,11vw,80px)}}
+@media(max-width:540px){main{width:94vw;padding:26px 15px}nav{gap:0 12px}a{gap:6px;padding:14px 0;font-size:14px}a:after{display:none}header{font-size:11px;gap:8px}form{padding-left:12px}input{font-size:14px}}
+h1{font-family:Inter,sans-serif;font-weight:300;letter-spacing:.21em;text-indent:.21em;font-size:clamp(54px,4.7vw,107px)} form{border-radius:25px;overflow:hidden;outline:0} header b{color:#ffbb82}
+</style>
+<main>
+<div class="crest"><img src="mark.svg" alt=""></div>
+<h1>TAIGA</h1>
+<header><time></time><b>✦</b><span id="day"></span></header>
+<form action="https://duckduckgo.com/" method="get" role="search">
+<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" name="q" placeholder="Search DuckDuckGo" aria-label="Search query" required autocomplete="off">
+<button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+</form>
+<nav aria-label="Links">
+<a href="https://wiki.archlinux.org/"><svg viewBox="0 0 24 24"><path d="M12 2 2 22l7-4a3 4 0 0 1 6 0l7 4L12 2zM9 8l3 3"/></svg>ArchWiki</a>
+<a href="https://github.com/"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 8v8m12-7q0 6-7 6H6"/></svg>GitHub</a>
+<a href="https://niri-wm.github.io/niri/"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="12" height="16" rx="1"/><rect x="17" y="4" width="5" height="16" rx="1"/></svg>Niri</a>
+<a href="https://docs.noctalia.dev/noctalia/v5.8.0/"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10M17 3v6m-3-3h6"/></svg>Noctalia</a>
+<a href="https://aur.archlinux.org/"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 5l8 5"/></svg>AUR</a>
+<a href="https://www.reddit.com/r/unixporn/"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 22h10m-5-4v4M6 9l2 2-2 2m5 0h5"/></svg>r/unixporn</a>
+</nav>
+</main>
+<script src="clock.js"></script>
+</html>

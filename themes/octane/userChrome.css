@@ -1,0 +1,43 @@
+/* OCTANE · Keep native focus indicators, security icons and private-window cues. */
+:root:not([privatebrowsingmode]) {
+  --lwt-accent-color: #0d0e11 !important;
+  --lwt-text-color: #ff493d !important;
+  --toolbar-bgcolor: #131418 !important;
+  --toolbar-color: #f9a49b !important;
+  --toolbar-field-background-color: #0d0e11 !important;
+  --toolbar-field-color: #f7c3ba !important;
+  --toolbar-field-focus-background-color: #0f1013 !important;
+  --toolbar-field-focus-color: #f7c8c0 !important;
+  --toolbar-field-focus-border-color: #ff493d !important;
+  --toolbarbutton-icon-fill: #ff493d !important;
+  --toolbarbutton-hover-background: #2d272b !important;
+  --toolbarbutton-active-background: #3e2a2c !important;
+  --tab-selected-bgcolor: #2a272a !important;
+  --tab-selected-textcolor: #fc7369 !important;
+  --tab-selected-outline-color: transparent !important;
+  --tab-border-radius: 3px !important;
+  --toolbarbutton-border-radius: 4px !important;
+  --urlbar-container-height: 36px !important;
+  --urlbarView-highlight-background: #32282b !important;
+  --urlbarView-highlight-color: #f6d9d1 !important;
+  --panel-background: #121316 !important;
+  --panel-color: #f7bdb4 !important;
+  --panel-border-color: #482c2d !important;
+  --arrowpanel-background: #121316 !important;
+  --arrowpanel-color: #f7bdb4 !important;
+}
+:root:not([privatebrowsingmode]) #navigator-toolbox { background: #0d0e11 !important; border-bottom: 1px solid #482c2d !important; }
+:root:not([privatebrowsingmode]) #nav-bar { background: #131418 !important; padding-block: 4px !important; }
+:root:not([privatebrowsingmode]) .tabbrowser-tab:is([selected],[visuallyselected]) .tab-background {
+  background: linear-gradient(104deg,#38292c,#18191c) !important;
+  box-shadow: inset 3px 0 #ff493d !important;
+}
+:root:not([privatebrowsingmode]) .tabbrowser-tab:is([selected],[visuallyselected]) .tab-label { font-weight: 700 !important; color: #fc766b !important; }
+:root:not([privatebrowsingmode]) #urlbar-background { border-radius: 4px !important; }
+:root:not([privatebrowsingmode]) #urlbar:not([focused]) #urlbar-background { border: 1px solid #442b2d !important; background: #0d0e11 !important; }
+
+/* Aurora Orbit · vertical tabs */
+:root:not([privatebrowsingmode]) #sidebar-main {background:linear-gradient(180deg,#25262a,#0d0e11) !important; border-inline-end:1px solid #62302f !important;}
+:root:not([privatebrowsingmode]) #urlbar:not([focused]) #urlbar-background {border-radius:3px !important;}
+:root:not([privatebrowsingmode]) #tabbrowser-tabs[orient=vertical] .tab-background {border-radius:3px !important;}
+:root:not([privatebrowsingmode]) #tabbrowser-tabs[orient=vertical] .tabbrowser-tab:hover .tab-background {outline:1px solid #62302f;}

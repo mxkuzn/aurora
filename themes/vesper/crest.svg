@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1152" viewBox="0 0 2048 1152">
+ <defs>
+ <radialGradient id="veil" cx="52%" cy="47%" r="68%">
+ <stop offset="0.5" stop-color="#050207" stop-opacity="0"/>
+ <stop offset="1" stop-color="#050207" stop-opacity="0.64"/>
+ </radialGradient>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#140a0b" stop-opacity="0.82"/><stop offset="1" stop-color="#140a0b" stop-opacity=".94"/></linearGradient>
+ </defs>
+ <rect width="2048" height="1152" fill="url(#veil)"/><g transform="translate(0 0) scale(1.0813093980992607)">
+ <path d="M75 310 L105 280 H223 L282 243 341 280 H459 L489 310 V658 L460 687 H344 L282 709 220 687 H104 L75 658 Z" fill="url(#shade)" stroke="#f2c07b" stroke-opacity=".59"/>
+    <path d="M85 352 V313 L110 290 H226 M338 290 H454 L479 313 V352 M85 613 V654 L110 677 H223 M341 677 H454 L479 654 V613 M116 350H180 M384 350H448 M115 572 H449" fill="none" stroke="#f2c07b" stroke-opacity=".65"/>
+    <path d="M282 255l6 9-6 10-6-10zM282 680l6 9-6 10-6-10zM282 562l6 10-6 10-6-10z" fill="#f2c07b"/><g transform="translate(282 326)"><path fill="#9d2834" d="M10 6 22-12 98-30 70-6 28 16 14 30Z"/>
+  <path fill="#f3bd72" d="M9 5 23-15 110-35 91-20 27-9ZM14 6 30-5 88-15 73-3 32 1 17 10ZM18 13 34 5 69 2 55 11 34 11 20 17ZM18 21 32 15 50 15 36 23 25 22 15 29ZM14 33 25 27 33 27 13 41Z"/>
+  <path d="M112 20l5 4-5 4-5-4Z" fill="#ecb66a"/><g transform="scale(-1 1)"><path fill="#9d2834" d="M10 6 22-12 98-30 70-6 28 16 14 30Z"/>
+  <path fill="#f3bd72" d="M9 5 23-15 110-35 91-20 27-9ZM14 6 30-5 88-15 73-3 32 1 17 10ZM18 13 34 5 69 2 55 11 34 11 20 17ZM18 21 32 15 50 15 36 23 25 22 15 29ZM14 33 25 27 33 27 13 41Z"/>
+  <path d="M112 20l5 4-5 4-5-4Z" fill="#ecb66a"/></g><path fill="#ffdda5" d="M0-49 6-42 2-36 3-16 0-10-3-16-2-36-6-42Z"/>
+  <path fill="#f3be75" d="M-23-8-7-11 0-16 7-11 23-8 31 1 10-5 7 28 0 66-7 28-10-5-31 1Z"/>
+  <path fill="#ffebbc" d="M0 0 0 59-5 27-6 0Z"/><path fill="#ac7135" d="M0 0 6 0 5 27 0 59Z"/>
+  <path d="M0-13 6-6 0 4-6-6Z" fill="#961e2b"/><path d="M0-11 3-6 0-1Z" fill="#ef4451"/>
+  </g></g></svg>

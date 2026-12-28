@@ -1,0 +1,39 @@
+id = "aurora/shortcuts"
+name = "Aurora · Quick Actions"
+version = "2.1.0"
+author = "aurora"
+plugin_api = 57
+[[desktop_widget]]
+id = "actions"
+entry = "actions.luau"
+
+[[desktop_widget]]
+id = "side"
+entry = "side.luau"
+
+[[desktop_widget]]
+id = "minimal"
+entry = "minimal.luau"
+
+[[desktop_widget]]
+id = "quietside"
+entry = "quietside.luau"
+
+[[widget]]
+id = "orbit"
+entry = "bar.luau"
+
+[[layer]]
+id = "frame"
+entry = "frame.luau"
+layer = "background"
+anchors = ["top", "bottom", "left", "right"]
+exclusive_zone = -1
+click_through = true
+keyboard = "none"
+output = "all"
+visible = false
+
+[[service]]
+id = "frame_control"
+entry = "frame_control.luau"

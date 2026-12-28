@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Cobalt",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        7,
+        14,
+        39
+      ],
+      "frame_inactive": [
+        18,
+        37,
+        90
+      ],
+      "toolbar": [
+        18,
+        37,
+        90
+      ],
+      "tab_text": [
+        241,
+        244,
+        255
+      ],
+      "tab_background_text": [
+        192,
+        198,
+        219
+      ],
+      "bookmark_text": [
+        255,
+        121,
+        79
+      ],
+      "ntp_background": [
+        7,
+        14,
+        39
+      ],
+      "ntp_text": [
+        241,
+        244,
+        255
+      ],
+      "ntp_link": [
+        114,
+        157,
+        255
+      ],
+      "button_background": [
+        18,
+        37,
+        90
+      ],
+      "omnibox_background": [
+        7,
+        14,
+        39
+      ],
+      "omnibox_text": [
+        241,
+        244,
+        255
+      ],
+      "toolbar_button_icon": [
+        114,
+        157,
+        255
+      ]
+    }
+  }
+}

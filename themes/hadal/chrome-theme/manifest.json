@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Hadal",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        4,
+        14,
+        24
+      ],
+      "frame_inactive": [
+        10,
+        40,
+        57
+      ],
+      "toolbar": [
+        10,
+        40,
+        57
+      ],
+      "tab_text": [
+        215,
+        247,
+        250
+      ],
+      "tab_background_text": [
+        170,
+        201,
+        208
+      ],
+      "bookmark_text": [
+        96,
+        155,
+        255
+      ],
+      "ntp_background": [
+        4,
+        14,
+        24
+      ],
+      "ntp_text": [
+        215,
+        247,
+        250
+      ],
+      "ntp_link": [
+        60,
+        231,
+        219
+      ],
+      "button_background": [
+        10,
+        40,
+        57
+      ],
+      "omnibox_background": [
+        4,
+        14,
+        24
+      ],
+      "omnibox_text": [
+        215,
+        247,
+        250
+      ],
+      "toolbar_button_icon": [
+        60,
+        231,
+        219
+      ]
+    }
+  }
+}

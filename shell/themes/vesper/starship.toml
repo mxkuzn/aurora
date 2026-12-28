@@ -1,0 +1,90 @@
+format = "$username$hostname[✦  ❬ ](bold #eeae71)$directory[ ❭  ](bold #eeae71)$git_branch$git_status$python$nodejs$rust$golang$dart$docker_context$jobs$cmd_duration$status$line_break$character"
+add_newline = false
+command_timeout = 200
+scan_timeout = 18
+
+[username]
+format = "[ $user ]($style) "
+style_root = "bold #100a0b bg:#ff505f"
+show_always = false
+style_user = "bold #f9e6ce"
+
+[hostname]
+ssh_only = true
+format = "[SSH · $hostname ]($style)"
+style = "bold #ffd18b"
+
+[directory]
+style = "bold #f9e6ce"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " ro"
+format = "[$path$read_only]($style)"
+
+[git_branch]
+symbol = "⚜ "
+format = "[$symbol$branch]($style) "
+truncation_length = 24
+style = "bold #eeae71"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "bold #ffd18b"
+modified = "~${count}"
+staged = "+${count}"
+untracked = "?${count}"
+deleted = "-${count}"
+conflicted = "!${count}"
+ahead = "↑${count}"
+behind = "↓${count}"
+diverged = "↑${ahead_count}↓${behind_count}"
+
+[cmd_duration]
+min_time = 1500
+format = "[ $duration]($style)"
+style = "#dcbfa9"
+
+[jobs]
+format = "[ +$number jobs ]($style)"
+number_threshold = 1
+style = "#ffd18b"
+
+[status]
+disabled = false
+style = "bold #ff505f"
+format = "[ exit $status]($style)"
+
+[character]
+success_symbol = "[╍›](bold #eeae71)"
+error_symbol = "[×›](bold #ff505f)"
+vimcmd_symbol = "[N](bold #ffd18b)"
+
+[docker_context]
+only_with_files = true
+format = "[ docker:$context ]($style)"
+style = "#e98778"
+
+[nodejs]
+format = "[ node $version]($style)"
+style = "#dcbfa9"
+detect_folders = []
+detect_extensions = []
+detect_files = ["package.json", ".nvmrc", ".node-version", "pnpm-lock.yaml", "bun.lock"]
+
+[rust]
+format = "[ rs $version]($style)"
+style = "#dcbfa9"
+
+[python]
+format = "[ py $version ($virtualenv)]($style)"
+style = "#dcbfa9"
+
+[golang]
+format = "[ go $version]($style)"
+style = "#dcbfa9"
+
+[dart]
+format = "[ dart $version]($style)"
+style = "#dcbfa9"
+detect_files = ["pubspec.yaml"]
+detect_extensions = []

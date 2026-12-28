@@ -1,0 +1,7 @@
+[Unit]
+Description=Aurora desktop lighting
+After=graphical-session.target
+ConditionEnvironment=NIRI_SOCKET
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/aurora-orbit light

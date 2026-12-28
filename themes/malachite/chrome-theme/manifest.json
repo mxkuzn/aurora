@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Malachite",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        6,
+        20,
+        16
+      ],
+      "frame_inactive": [
+        16,
+        46,
+        37
+      ],
+      "toolbar": [
+        16,
+        46,
+        37
+      ],
+      "tab_text": [
+        225,
+        246,
+        237
+      ],
+      "tab_background_text": [
+        179,
+        202,
+        193
+      ],
+      "bookmark_text": [
+        229,
+        188,
+        111
+      ],
+      "ntp_background": [
+        6,
+        20,
+        16
+      ],
+      "ntp_text": [
+        225,
+        246,
+        237
+      ],
+      "ntp_link": [
+        96,
+        222,
+        171
+      ],
+      "button_background": [
+        16,
+        46,
+        37
+      ],
+      "omnibox_background": [
+        6,
+        20,
+        16
+      ],
+      "omnibox_text": [
+        225,
+        246,
+        237
+      ],
+      "toolbar_button_icon": [
+        96,
+        222,
+        171
+      ]
+    }
+  }
+}

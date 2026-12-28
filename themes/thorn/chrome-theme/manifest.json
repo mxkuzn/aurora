@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Thorn",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        11,
+        8,
+        16
+      ],
+      "frame_inactive": [
+        33,
+        21,
+        47
+      ],
+      "toolbar": [
+        33,
+        21,
+        47
+      ],
+      "tab_text": [
+        241,
+        232,
+        255
+      ],
+      "tab_background_text": [
+        195,
+        186,
+        209
+      ],
+      "bookmark_text": [
+        227,
+        81,
+        117
+      ],
+      "ntp_background": [
+        11,
+        8,
+        16
+      ],
+      "ntp_text": [
+        241,
+        232,
+        255
+      ],
+      "ntp_link": [
+        192,
+        150,
+        250
+      ],
+      "button_background": [
+        33,
+        21,
+        47
+      ],
+      "omnibox_background": [
+        11,
+        8,
+        16
+      ],
+      "omnibox_text": [
+        241,
+        232,
+        255
+      ],
+      "toolbar_button_icon": [
+        192,
+        150,
+        250
+      ]
+    }
+  }
+}

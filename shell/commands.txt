@@ -1,0 +1,24 @@
+shell-mode  Show the theme and prompt mode
+shell-mode eco  Built-in prompt, local Zsh history, no automatic Git or Atuin
+shell-mode full  Starship, Git, runtimes, Atuin and long-command notifications
+ll  Directory listing with icons and hidden files
+tree  Two levels of the current directory
+bat  View a file with syntax highlighting
+z  Jump to a frequently used directory
+zi  Find a visited directory interactively
+yazi  Terminal file manager
+broot  Interactive directory tree
+lg  LazyGit interface
+gb  Pick a local Git branch and switch to it
+git diff  Review changes with Delta
+dust -d 1  Show disk usage one level deep
+procs  Inspect processes, confirm before sending TERM
+atuin search -i  Interactive local command history in Full mode
+tldr  Command examples
+rg  Search in files
+fd  Search for files
+ff  System information
+fish  Open Fish if installed
+bash  Open Bash
+nvm  Manage Node.js versions
+shell-keys  Terminal shortcuts

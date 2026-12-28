@@ -1,0 +1,7 @@
+# Aurora Orbit · venom
+gui:
+  theme:
+    activeBorderColor: ["#bcfa3f", bold]
+    inactiveBorderColor: ["#4d6425"]
+    selectedLineBgColor: ["#445723"]
+    optionsTextColor: ["#d295ff"]

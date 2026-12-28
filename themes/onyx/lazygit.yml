@@ -1,0 +1,7 @@
+# Aurora Orbit · onyx
+gui:
+  theme:
+    activeBorderColor: ["#ff456a", bold]
+    inactiveBorderColor: ["#5f2233"]
+    selectedLineBgColor: ["#52202f"]
+    optionsTextColor: ["#a9b6ce"]

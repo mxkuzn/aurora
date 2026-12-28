@@ -1,0 +1,6 @@
+Aurora app themes
+
+Open ~/.local/share/aurora-local/active for the selected theme.
+Run aurora-theme status to see the current profile.
+Run foot -c ~/.local/share/aurora-local/active/foot/foot.ini for a themed terminal.
+For optional app profiles, see docs/apps.md in the repository.

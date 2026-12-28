@@ -1,0 +1,13 @@
+[Unit]
+Description=Aurora desktop emblem mouse actions
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/sleep 1
+ExecStart=%h/.local/share/aurora-local/aurora-edge
+KillMode=process
+Restart=on-failure
+RestartSec=8
+[Install]
+WantedBy=graphical-session.target

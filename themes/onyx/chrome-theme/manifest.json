@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Onyx",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        9,
+        8,
+        13
+      ],
+      "frame_inactive": [
+        33,
+        21,
+        30
+      ],
+      "toolbar": [
+        33,
+        21,
+        30
+      ],
+      "tab_text": [
+        237,
+        237,
+        248
+      ],
+      "tab_background_text": [
+        192,
+        189,
+        200
+      ],
+      "bookmark_text": [
+        169,
+        182,
+        206
+      ],
+      "ntp_background": [
+        9,
+        8,
+        13
+      ],
+      "ntp_text": [
+        237,
+        237,
+        248
+      ],
+      "ntp_link": [
+        255,
+        69,
+        106
+      ],
+      "button_background": [
+        33,
+        21,
+        30
+      ],
+      "omnibox_background": [
+        9,
+        8,
+        13
+      ],
+      "omnibox_text": [
+        237,
+        237,
+        248
+      ],
+      "toolbar_button_icon": [
+        255,
+        69,
+        106
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Taiga",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        8,
+        15,
+        21
+      ],
+      "frame_inactive": [
+        24,
+        44,
+        54
+      ],
+      "toolbar": [
+        24,
+        44,
+        54
+      ],
+      "tab_text": [
+        215,
+        233,
+        237
+      ],
+      "tab_background_text": [
+        182,
+        204,
+        211
+      ],
+      "bookmark_text": [
+        159,
+        201,
+        238
+      ],
+      "ntp_background": [
+        8,
+        15,
+        21
+      ],
+      "ntp_text": [
+        215,
+        233,
+        237
+      ],
+      "ntp_link": [
+        154,
+        219,
+        210
+      ],
+      "button_background": [
+        24,
+        44,
+        54
+      ],
+      "omnibox_background": [
+        8,
+        15,
+        21
+      ],
+      "omnibox_text": [
+        215,
+        233,
+        237
+      ],
+      "toolbar_button_icon": [
+        154,
+        219,
+        210
+      ]
+    }
+  }
+}

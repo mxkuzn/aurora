@@ -1,0 +1,16 @@
+# Yazi reads the selected palette through the active symlink.
+[mgr]
+cwd = { fg = "#f7f7f2", bold = true }
+find_keyword = { fg = "#a3a7ac", bold = true }
+border_style = { fg = "#5f6161" }
+marker_selected = { fg = "#f7f7f2", bg = "#f7f7f2" }
+marker_cut = { fg = "#e3e3e4", bg = "#e3e3e4" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#cfd1d0" },
+  { mime = "{audio,video}/*", fg = "#a3a7ac" },
+  { mime = "*", is = "orphan", fg = "#e3e3e4" },
+  { url = "*/", fg = "#f7f7f2" },
+  { url = "*", fg = "#dadbdd" },
+]

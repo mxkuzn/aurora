@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora Velvet",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [
+        25,
+        14,
+        27
+      ],
+      "frame_inactive": [
+        61,
+        28,
+        51
+      ],
+      "toolbar": [
+        61,
+        28,
+        51
+      ],
+      "tab_text": [
+        252,
+        228,
+        238
+      ],
+      "tab_background_text": [
+        210,
+        184,
+        197
+      ],
+      "bookmark_text": [
+        235,
+        171,
+        128
+      ],
+      "ntp_background": [
+        25,
+        14,
+        27
+      ],
+      "ntp_text": [
+        252,
+        228,
+        238
+      ],
+      "ntp_link": [
+        255,
+        141,
+        182
+      ],
+      "button_background": [
+        61,
+        28,
+        51
+      ],
+      "omnibox_background": [
+        25,
+        14,
+        27
+      ],
+      "omnibox_text": [
+        252,
+        228,
+        238
+      ],
+      "toolbar_button_icon": [
+        255,
+        141,
+        182
+      ]
+    }
+  }
+}
